@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenApple Appliances — A Cool Wave | Premium Smart TVs India</title>
+<link rel="icon" type="image/png" href="assets/images/logo/greenapple-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #1B5E20;
+  --primary-mid: #2E7D32;
+  --primary-light: #388E3C;
+  --accent: #76C442;
+  --accent-light: #A5D6A7;
+  --bg: #F8F9FA;
+  --white: #FFFFFF;
+  --text: #1A1A1A;
+  --text-light: #555;
+  --text-muted: #999;
+  --border: #E0E0E0;
+  --shadow: 0 4px 20px rgba(0,0,0,0.07);
+  --shadow-hover: 0 14px 40px rgba(27,94,32,0.18);
+  --gradient: linear-gradient(135deg,#1B5E20,#2E7D32,#388E3C);
+  --radius: 14px;
+  --radius-lg: 22px;
+  --tr: all 0.3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:#fff;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 18px rgba(0,0,0,0.06);transition:var(--tr);}
+.navbar.scrolled{background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);box-shadow:0 4px 30px rgba(0,0,0,0.12);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;}
+.nav-brand-name{font-size:28px;font-weight:800;color:var(--primary);letter-spacing:-0.5px;display:block;line-height:1.2;}
+.nav-brand-name sup{font-size:14px;font-weight:700;vertical-align:super;color:var(--primary);opacity:1;}
+.nav-brand-tag{font-size:11px;font-weight:600;color:var(--primary);letter-spacing:3px;text-transform:uppercase;margin-top:1px;display:block;}
+.nav-links{display:flex;list-style:none;gap:28px;}
+.nav-links a{text-decoration:none;font-size:13.5px;font-weight:500;color:var(--text);position:relative;transition:var(--tr);}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);border-radius:2px;transition:var(--tr);}
+.nav-links a:hover{color:var(--primary);}
+.nav-links a:hover::after{width:100%;}
+.nav-actions{display:flex;align-items:center;gap:12px;}
+.nav-icon{position:relative;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;font-size:17px;color:var(--text);cursor:pointer;border-radius:50%;transition:var(--tr);}
+.nav-icon:hover{background:#f0f7f0;color:var(--primary);}
+.cart-badge{position:absolute;top:-1px;right:-1px;width:17px;height:17px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:badgePulse 2s infinite;}
+@keyframes badgePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+.nav-wa{display:flex;align-items:center;gap:6px;background:#25D366;color:#fff;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:600;text-decoration:none;transition:var(--tr);}
+.nav-wa:hover{background:#1fb855;transform:translateY(-1px);box-shadow:0 4px 14px rgba(37,211,102,0.4);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:var(--tr);}
+.mobile-nav{display:none;position:fixed;top:68px;left:0;right:0;background:#fff;padding:20px 5%;box-shadow:0 10px 30px rgba(0,0,0,0.1);z-index:999;flex-direction:column;gap:14px;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--text);padding:8px 0;border-bottom:1px solid var(--border);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:radial-gradient(ellipse at 62% 0%,#1c4a22 0%,#0b1c0d 42%,#050c06 100%);position:relative;display:flex;align-items:center;overflow:hidden;padding:100px 5% 60px;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 10% 90%,rgba(27,94,32,.35) 0%,transparent 55%);pointer-events:none;}
+.hero-waves{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.hero-waves svg{position:absolute;width:200%;opacity:0.06;}
+.hw1{bottom:0;animation:waveFlow 9s linear infinite;}
+.hw2{bottom:50px;animation:waveFlow 14s linear infinite reverse;opacity:.035 !important;}
+@keyframes waveFlow{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.hero-particles{position:absolute;inset:0;pointer-events:none;}
+.ptcl{position:absolute;border-radius:50%;background:rgba(118,196,66,.35);animation:ptclRise linear infinite;}
+@keyframes ptclRise{0%{transform:translateY(0) rotate(0);opacity:.8;}100%{transform:translateY(-100vh) rotate(720deg);opacity:0;}}
+.hero-content{position:relative;z-index:2;flex:1;max-width:540px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);color:#fff;padding:7px 16px;border-radius:30px;font-size:12.5px;font-weight:500;margin-bottom:22px;animation:fadeUp .6s ease forwards;}
+.hero-badge .dot{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 1.5s ease infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.5);opacity:.6;}}
+.hero h1{font-size:clamp(34px,5vw,66px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:18px;animation:fadeUp .7s ease .1s forwards;opacity:0;}
+.hero h1 .grn{color:var(--accent);}
+.hero p{font-size:17px;color:rgba(255,255,255,.78);font-weight:300;line-height:1.7;margin-bottom:32px;animation:fadeUp .7s ease .2s forwards;opacity:0;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .7s ease .3s forwards;opacity:0;}
+.btn-solid{background:var(--accent);color:#fff;padding:13px 30px;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;}
+.btn-solid:hover{background:#62b030;transform:translateY(-3px);box-shadow:0 8px 24px rgba(118,196,66,.5);}
+.btn-solid:active{transform:scale(.97);}
+.btn-ghost{background:transparent;color:#fff;padding:13px 30px;border-radius:50px;font-size:14px;font-weight:600;text-decoration:none;border:2px solid rgba(255,255,255,.45);cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:8px;}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:translateY(-3px);}
+.hero-stats{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;animation:fadeUp .7s ease .4s forwards;opacity:0;}
+.stat-num{font-size:26px;font-weight:800;color:var(--accent);display:block;line-height:1;}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.65);}
+.hero-visual{position:relative;z-index:2;flex:1.4;display:flex;justify-content:center;align-items:center;animation:fadeRight .8s ease .4s forwards;opacity:0;}
+@keyframes fadeRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+.tv-card{background:rgba(255,255,255,.12);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:22px;width:300px;animation:floatCard 4s ease-in-out infinite;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.tv-screen{background:#080808;border-radius:10px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;overflow:hidden;}
+.tv-screen::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(118,196,66,.35),rgba(27,94,32,.55));animation:screenGlow 3s ease-in-out infinite;}
+@keyframes screenGlow{0%,100%{opacity:.3;}50%{opacity:.8;}}
+.tv-screen-txt{color:rgba(255,255,255,.8);font-size:11px;font-weight:600;letter-spacing:2px;position:relative;z-index:1;}
+.tv-info{color:#fff;}
+.tv-name{font-size:13px;font-weight:700;margin-bottom:4px;}
+.tv-price{font-size:21px;font-weight:800;color:var(--accent);}
+.tv-old{font-size:12px;color:rgba(255,255,255,.45);text-decoration:line-through;margin-left:8px;}
+.tv-add-btn{margin-top:13px;width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);}
+.tv-add-btn:hover{background:#62b030;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── DEAL BANNER ── */
+.deal-banner{background:linear-gradient(90deg,#E65100,#FF7043,#E65100);background-size:200%;animation:bannerShift 4s ease infinite;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+@keyframes bannerShift{0%,100%{background-position:0%;}50%{background-position:100%;}}
+.deal-txt{color:#fff;font-size:clamp(13px,2.2vw,17px);font-weight:700;}
+.deal-timer{display:flex;gap:10px;align-items:center;}
+.cd-box{background:rgba(255,255,255,.2);border-radius:8px;padding:7px 12px;text-align:center;color:#fff;min-width:52px;}
+.cd-num{font-size:20px;font-weight:800;display:block;line-height:1;}
+.cd-lbl{font-size:9px;font-weight:400;opacity:.8;text-transform:uppercase;letter-spacing:1px;}
+.cd-sep{color:#fff;font-size:20px;font-weight:700;}
+.btn-grab{background:#fff;color:#E65100;padding:11px 26px;border-radius:50px;font-size:13px;font-weight:700;text-decoration:none;transition:var(--tr);white-space:nowrap;}
+.btn-grab:hover{background:#fff3ec;transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.2);}
+
+/* ── SECTIONS ── */
+.sec{padding:80px 5%;background:#f4f8f4;}
+.sec-alt{background:#ffffff;}
+.sec-hd{text-align:center;margin-bottom:52px;}
+.sec-tag{display:inline-block;background:rgba(118,196,66,.13);color:var(--primary);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:30px;margin-bottom:10px;}
+.sec-title{font-size:clamp(26px,4vw,42px);font-weight:800;color:var(--text);margin-bottom:10px;line-height:1.2;}
+.sec-title span{color:var(--primary);position:relative;}
+.sec-title span::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:4px;background:var(--accent);opacity:.4;border-radius:2px;}
+.sec-sub{font-size:15px;color:var(--text-light);font-weight:300;max-width:480px;margin:0 auto;}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:minmax(0,480px);gap:22px;justify-content:center;}
+.cat-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;aspect-ratio:4/3;}
+.cat-card:nth-child(1){background:linear-gradient(135deg,#1B5E20,#388E3C);}
+.cat-card:nth-child(2){background:linear-gradient(135deg,#0D47A1,#1976D2);}
+.cat-card:nth-child(3){background:linear-gradient(135deg,#4A148C,#7B1FA2);}
+.cat-bg-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;color:rgba(255,255,255,.08);}
+.cat-body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;}
+.cat-icon{font-size:44px;color:rgba(255,255,255,.9);margin-bottom:14px;transition:var(--tr);}
+.cat-name{font-size:21px;font-weight:800;color:#fff;margin-bottom:5px;}
+.cat-count{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:18px;}
+.cat-btn{background:rgba(255,255,255,.2);color:#fff;padding:7px 22px;border-radius:30px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.3);cursor:pointer;opacity:0;transform:translateY(8px);transition:var(--tr);}
+.cat-card:hover .cat-btn{opacity:1;transform:translateY(0);}
+.cat-card:hover .cat-icon{transform:scale(1.12);}
+.cat-card::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0);transition:var(--tr);}
+.cat-card:hover::after{background:rgba(0,0,0,.18);}
+
+/* ── PRODUCT CARDS ── */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.prod-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--tr);position:relative;cursor:pointer;}
+.prod-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-hover);}
+.prod-img-wrap{position:relative;aspect-ratio:1/1;background:#F5F5F5;overflow:hidden;cursor:pointer;}
+.prod-img-wrap img{width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .4s ease;}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.07);}
+.badge{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;text-transform:uppercase;z-index:1;}
+.b-sale{background:#EF5350;color:#fff;}
+.b-new{background:var(--accent);color:#fff;}
+.b-hot{background:#FF6D00;color:#fff;}
+.b-off{background:#B71C1C;color:#fff;}
+.b-4k{background:#1565C0;color:#fff;}
+.b-wos{background:#4A148C;color:#fff;}
+.b-big{background:#004D40;color:#fff;}
+.wish-btn{position:absolute;top:10px;right:10px;width:33px;height:33px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer;border:none;color:#aaa;font-size:14px;z-index:1;transition:var(--tr);}
+.wish-btn:hover{color:#EF5350;transform:scale(1.12);}
+.qv{position:absolute;bottom:0;left:0;right:0;background:rgba(27,94,32,.9);color:#fff;padding:10px;text-align:center;font-size:12px;font-weight:600;transform:translateY(100%);transition:var(--tr);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+.prod-card:hover .qv{transform:translateY(0);}
+.qv:hover{background:rgba(27,94,32,1);}
+
+/* ── QUICK VIEW MODAL ── */
+.qv-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s ease;backdrop-filter:blur(4px);}
+.qv-overlay.open{opacity:1;pointer-events:all;}
+.qv-modal{position:fixed;bottom:-100%;left:50%;transform:translateX(-50%);width:min(860px,96vw);max-height:90vh;background:#fff;border-radius:24px 24px 0 0;z-index:2001;transition:bottom .42s cubic-bezier(.22,1,.36,1);overflow:hidden;display:flex;flex-direction:column;}
+.qv-modal.open{bottom:0;}
+.qv-modal-inner{display:grid;grid-template-columns:1fr 1fr;overflow-y:auto;max-height:calc(90vh - 56px);}
+.qv-close{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;background:#f5f5f5;border:none;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);z-index:1;}
+.qv-close:hover{background:#FFE0E0;color:#EF5350;}
+.qv-img-side{background:#F7F7F7;display:flex;align-items:center;justify-content:center;padding:32px;min-height:300px;position:relative;}
+.qv-img-side img{max-width:100%;max-height:280px;object-fit:contain;animation:qvImgIn .4s cubic-bezier(.22,1,.36,1);}
+@keyframes qvImgIn{from{opacity:0;transform:scale(.88) translateY(12px);}to{opacity:1;transform:none;}}
+.qv-badge-wrap{position:absolute;top:14px;left:14px;}
+.qv-info-side{padding:28px 28px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow-y:auto;}
+.qv-name{font-size:17px;font-weight:700;color:var(--text);line-height:1.45;}
+.qv-stars{color:#FFC107;font-size:14px;display:flex;align-items:center;gap:6px;}
+.qv-stars span{color:var(--text-muted);font-size:12px;}
+.qv-pricing{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.qv-price{font-size:28px;font-weight:900;color:var(--primary);}
+.qv-old{font-size:15px;color:var(--text-muted);text-decoration:line-through;}
+.qv-disc{font-size:12px;font-weight:700;color:#EF5350;background:#FFF5F5;padding:3px 9px;border-radius:6px;}
+.qv-highlights{display:flex;flex-direction:column;gap:8px;}
+.qv-hl{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text-light);}
+.qv-hl i{color:var(--accent);font-size:14px;flex-shrink:0;}
+.qv-actions{display:flex;gap:10px;margin-top:4px;}
+.qv-add-btn{flex:1;background:var(--gradient);color:#fff;border:none;padding:13px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:8px;}
+.qv-add-btn:hover{opacity:.88;transform:translateY(-2px);}
+.qv-wish-btn{width:46px;height:46px;border-radius:10px;border:2px solid var(--border);background:#fff;font-size:17px;color:#aaa;cursor:pointer;transition:var(--tr);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.qv-wish-btn:hover{border-color:#EF5350;color:#EF5350;}
+.qv-divider{height:1px;background:var(--border);flex-shrink:0;}
+.qv-feat-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.qv-feat-chip{background:#F0F7F0;color:var(--primary);font-size:11.5px;font-weight:600;padding:4px 12px;border-radius:20px;border:1px solid rgba(27,94,32,.12);}
+.qv-rev-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;}
+.qv-rev{padding:9px 0;border-bottom:1px solid var(--border);}
+.qv-rev:last-child{border-bottom:none;padding-bottom:0;}
+.qv-rev-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;}
+.qv-rev-name{font-size:12px;font-weight:700;color:var(--text);}
+.qv-rev-stars{color:#FFC107;font-size:11px;letter-spacing:1px;}
+.qv-rev-txt{font-size:12px;color:var(--text-light);line-height:1.55;font-style:italic;}
+@media(max-width:640px){
+  .qv-modal-inner{grid-template-columns:1fr;}
+  .qv-img-side{min-height:200px;padding:20px;}
+  .qv-info-side{padding:20px;}
+  .qv-price{font-size:22px;}
+}
+.prod-info{padding:14px 16px 16px;}
+.prod-name{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:7px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.prod-stars{color:#FFC107;font-size:12px;margin-bottom:9px;display:flex;align-items:center;gap:4px;}
+.prod-stars span{color:var(--text-muted);font-size:11px;}
+.pricing{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap;}
+.p-cur{font-size:17px;font-weight:800;color:var(--primary);}
+.p-old{font-size:12px;color:var(--text-muted);text-decoration:line-through;}
+.p-disc{font-size:10.5px;font-weight:700;color:#EF5350;background:#FFF5F5;padding:2px 6px;border-radius:4px;}
+.add-btn{width:100%;background:var(--gradient);color:#fff;border:none;padding:10px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:7px;}
+.add-btn:hover{opacity:.88;transform:translateY(-1px);}
+.add-btn:active{transform:scale(.97);}
+
+/* ── FEATURES ── */
+.feat-sec{background:var(--gradient);padding:60px 5%;}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.feat-card{text-align:center;color:#fff;padding:30px 18px;border-radius:var(--radius);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);transition:var(--tr);}
+.feat-card:hover{background:rgba(255,255,255,.16);transform:translateY(-4px);}
+.feat-icon{font-size:38px;margin-bottom:14px;color:var(--accent);}
+.feat-title{font-size:15px;font-weight:700;margin-bottom:7px;}
+.feat-desc{font-size:12.5px;color:rgba(255,255,255,.68);line-height:1.65;}
+
+/* ── TESTIMONIALS ── */
+.testi-sec{background:#EEF7EE;padding:80px 5%;}
+.testi-wrap{display:flex;gap:22px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.testi-wrap::-webkit-scrollbar{display:none;}
+.testi-card{min-width:320px;background:#fff;border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow);scroll-snap-align:start;position:relative;overflow:hidden;}
+.testi-card::before{content:'"';position:absolute;top:14px;right:20px;font-size:72px;font-weight:900;color:rgba(118,196,66,.14);line-height:1;}
+.testi-av{width:46px;height:46px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;font-weight:800;margin-bottom:14px;}
+.testi-stars{color:#FFC107;font-size:13px;margin-bottom:10px;}
+.testi-txt{font-size:13.5px;line-height:1.7;color:var(--text-light);margin-bottom:18px;font-style:italic;}
+.testi-name{font-size:14px;font-weight:700;color:var(--text);}
+.testi-role{font-size:11px;color:var(--text-muted);}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-desc{font-size:14.5px;color:var(--text-light);line-height:1.85;margin-bottom:22px;}
+.val-chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+.chip{background:rgba(118,196,66,.13);color:var(--primary);padding:7px 15px;border-radius:30px;font-size:12.5px;font-weight:600;}
+.about-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.a-stat{background:#fff;border-radius:var(--radius);padding:22px;text-align:center;box-shadow:var(--shadow);border-bottom:3px solid var(--accent);}
+.a-stat-num{font-size:30px;font-weight:900;color:var(--primary);display:block;margin-bottom:3px;}
+.a-stat-lbl{font-size:12.5px;color:var(--text-light);}
+
+/* ── CONTACT ── */
+.contact-sec{background:var(--gradient);padding:80px 5%;text-align:center;}
+.contact-sec h2{font-size:clamp(26px,4vw,46px);font-weight:900;color:#fff;margin-bottom:14px;}
+.contact-sec p{font-size:17px;color:rgba(255,255,255,.78);margin-bottom:36px;}
+.contact-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:42px;}
+.btn-wa{display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:15px 34px;border-radius:50px;font-size:15px;font-weight:700;text-decoration:none;transition:var(--tr);}
+.btn-wa:hover{background:#1fb855;transform:translateY(-3px);box-shadow:0 8px 22px rgba(37,211,102,.4);}
+.contact-row{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;}
+.c-item{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.78);font-size:14px;}
+.c-item i{color:var(--accent);font-size:17px;}
+
+/* ── FOOTER ── */
+footer{background:#081209;padding:60px 5% 28px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:26px;}
+.foot-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.foot-brand{font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.2;}
+.foot-brand sup{font-size:14px;font-weight:700;vertical-align:super;color:#fff;}
+.foot-tag{font-size:11px;font-weight:600;color:#fff;letter-spacing:3px;text-transform:uppercase;margin-top:1px;}
+.foot-desc{font-size:12.5px;color:rgba(255,255,255,.45);line-height:1.75;margin-bottom:18px;}
+.foot-socials{display:flex;gap:10px;}
+.soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);text-decoration:none;font-size:15px;transition:var(--tr);}
+.soc-btn:hover{background:var(--accent);color:#fff;transform:translateY(-3px);}
+.foot-col h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:18px;position:relative;padding-bottom:10px;}
+.foot-col h4::after{content:'';position:absolute;bottom:0;left:0;width:28px;height:2px;background:var(--accent);border-radius:2px;}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.foot-links a{text-decoration:none;font-size:12.5px;color:rgba(255,255,255,.45);transition:var(--tr);}
+.foot-links a:hover{color:var(--accent);padding-left:6px;}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.foot-copy{font-size:12px;color:rgba(255,255,255,.35);}
+.foot-copy span{color:var(--accent);}
+
+/* ── FLOATING WA ── */
+.float-wa{position:fixed;bottom:28px;right:28px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:25px;text-decoration:none;z-index:998;box-shadow:0 6px 24px rgba(37,211,102,.5);animation:waBounce 3s ease infinite;}
+@keyframes waBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.float-wa:hover{background:#1fb855;transform:scale(1.14) !important;animation:none;}
+.wa-tip{position:absolute;right:64px;background:#fff;color:#1a1a1a;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:var(--tr);}
+.float-wa:hover .wa-tip{opacity:1;}
+
+/* ── SCROLL TOP ── */
+.scroll-top{position:fixed;bottom:96px;right:28px;width:42px;height:42px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:var(--tr);z-index:997;border:none;font-size:15px;}
+.scroll-top.show{opacity:1;pointer-events:all;}
+.scroll-top:hover{background:var(--accent);transform:translateY(-3px);}
+
+/* ── CART SIDEBAR ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1100;opacity:0;pointer-events:none;transition:var(--tr);}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-drawer{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:#fff;z-index:1101;transition:right .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.14);}
+.cart-drawer.open{right:0;}
+.cart-hd{padding:22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cart-title{font-size:19px;font-weight:800;}
+.cart-close{width:34px;height:34px;border-radius:50%;background:var(--bg);border:none;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;transition:var(--tr);}
+.cart-close:hover{background:#FFE0E0;color:#EF5350;}
+.cart-empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;}
+.cart-empty-state i{font-size:56px;color:var(--text-muted);margin-bottom:14px;opacity:.3;}
+.cart-empty-state p{color:var(--text-light);font-size:14.5px;}
+.cart-items{flex:1;overflow-y:auto;padding:16px;}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
+.ci-img{width:64px;height:64px;background:#f5f5f5;border-radius:8px;object-fit:contain;padding:6px;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-size:12.5px;font-weight:600;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ci-price{font-size:14px;font-weight:800;color:var(--primary);}
+.ci-rm{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;padding:2px 6px;transition:var(--tr);}
+.ci-rm:hover{color:#EF5350;}
+.cart-foot{padding:16px 22px 22px;}
+.cart-total{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:14px;}
+.btn-checkout{width:100%;background:var(--gradient);color:#fff;border:none;padding:14px;border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);}
+.btn-checkout:hover{opacity:.9;transform:translateY(-2px);}
+
+/* ── TV FILTER TABS ── */
+.tv-filter-wrap{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.tv-tab{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:50px;font-size:13px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;border:2px solid var(--border);background:#fff;color:var(--text-light);transition:var(--tr);}
+.tv-tab:hover{border-color:var(--accent);color:var(--primary);}
+.tv-tab.active{background:var(--gradient);border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(27,94,32,.25);}
+.tv-tab .tab-count{background:rgba(255,255,255,.25);color:#fff;padding:1px 7px;border-radius:20px;font-size:10.5px;font-weight:700;}
+.tv-tab:not(.active) .tab-count{background:rgba(118,196,66,.15);color:var(--primary);}
+.tv-tab .tab-icon{font-size:14px;}
+.prod-card.hidden{display:none;}
+.prod-card.fade-filter{animation:filterPop .3s ease forwards;}
+@keyframes filterPop{from{opacity:0;transform:translateY(12px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+/* ── SCROLL PROGRESS BAR ── */
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#A8E063,var(--primary));z-index:2000;width:0%;transition:width .1s linear;box-shadow:0 0 8px rgba(118,196,66,.6);}
+
+/* ── SCROLL ANIMATIONS — directional ── */
+.fi{opacity:0;transform:translateY(32px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+.fi.vis{opacity:1;transform:none;}
+.fi-left{opacity:0;transform:translateX(-40px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+.fi-left.vis{opacity:1;transform:none;}
+.fi-right{opacity:0;transform:translateX(40px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+.fi-right.vis{opacity:1;transform:none;}
+.fi-scale{opacity:0;transform:scale(.88);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1);}
+.fi-scale.vis{opacity:1;transform:none;}
+
+/* ── CARD SHINE SWEEP ── */
+.prod-card{transform-style:preserve-3d;}
+.prod-card::before{content:'';position:absolute;inset:0;border-radius:var(--radius);background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);background-size:200% 100%;background-position:200% 0;transition:background-position .55s ease;z-index:0;pointer-events:none;}
+.prod-card:hover::before{background-position:-200% 0;}
+
+/* ── RIPPLE ── */
+.ripple-wrap{position:relative;overflow:hidden;}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rippleAnim .55s linear;pointer-events:none;}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0;}}
+
+/* ── TOAST ── */
+#toast-container{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;}
+.toast{display:flex;align-items:center;gap:10px;background:#1B5E20;color:#fff;padding:12px 22px;border-radius:50px;font-size:13px;font-weight:600;box-shadow:0 8px 28px rgba(27,94,32,.35);animation:toastIn .35s cubic-bezier(.22,1,.36,1) forwards;white-space:nowrap;}
+.toast.out{animation:toastOut .3s ease forwards;}
+.toast i{color:var(--accent);font-size:16px;}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.9);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-12px) scale(.92);}}
+
+/* ── WISHLIST HEART BURST ── */
+@keyframes heartBurst{0%{transform:scale(1);}25%{transform:scale(1.5);}50%{transform:scale(.9);}75%{transform:scale(1.25);}100%{transform:scale(1);}}
+.wish-btn.burst i{animation:heartBurst .4s ease;}
+
+/* ── CATEGORY CARD TILT ── */
+.cat-card{transition:transform .25s ease,box-shadow .25s ease;}
+
+/* ── FILTER STAGGER ── */
+.prod-card.fade-filter{animation:filterPop .38s cubic-bezier(.22,1,.36,1) both;}
+@keyframes filterPop{from{opacity:0;transform:translateY(16px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+/* ── MAGNETIC BUTTON WRAPPER ── */
+.mag-btn{display:inline-block;transition:transform .2s cubic-bezier(.22,1,.36,1);}
+
+/* ── FEATURE CARD NUMBER HIGHLIGHT ── */
+.feat-card .feat-icon{transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.feat-card:hover .feat-icon{transform:scale(1.22) rotate(-6deg);}
+
+/* ── SECTION DIVIDER WAVE ── */
+.wave-divider{line-height:0;overflow:hidden;}
+.wave-divider svg{display:block;width:100%;}
+
+/* ── PRODUCT IMAGE ZOOM RING ── */
+.prod-img-wrap::after{content:'';position:absolute;inset:0;border-radius:0;box-shadow:inset 0 0 0 0 rgba(118,196,66,0);transition:box-shadow .35s ease;}
+.prod-card:hover .prod-img-wrap::after{box-shadow:inset 0 0 0 3px rgba(118,196,66,.45);}
+
+/* ── ABOUT STAT HOVER ── */
+.a-stat{transition:var(--tr);}
+.a-stat:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(27,94,32,.14);}
+
+/* ── TESTIMONIAL CARD HOVER ── */
+.testi-card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;}
+.testi-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(27,94,32,.12);}
+
+/* ── NAV LINK ACTIVE DOT ── */
+.nav-links a.nav-active{color:var(--primary);}
+.nav-links a.nav-active::after{width:100%;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px){.prod-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:960px){
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .feat-grid{grid-template-columns:repeat(2,1fr);}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .hero{flex-direction:column;padding-top:110px;}
+  .hero-visual{display:none;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:600px){
+  .prod-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .feat-grid{grid-template-columns:1fr;}
+  .cat-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .cart-drawer{width:100%;right:-100%;}
+  .deal-banner{flex-direction:column;text-align:center;}
+  .hero-stats{justify-content:center;}
+  .nav-wa{display:none;}
+}
+
+/* ── HERO UPGRADE SWITCHER ── */
+.hero-switch{display:flex;align-items:center;gap:10px;margin-bottom:28px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:10px 18px;border-radius:14px;backdrop-filter:blur(8px);animation:fadeUp .7s ease .25s forwards;opacity:0;width:fit-content;}
+.sw-from{font-size:13px;color:rgba(255,255,255,.45);text-decoration:line-through;transition:opacity .28s ease,transform .28s ease;white-space:nowrap;}
+.sw-arr{color:var(--accent);font-size:14px;flex-shrink:0;}
+.sw-to{font-size:13.5px;font-weight:700;color:var(--accent);transition:opacity .28s ease,transform .28s ease;white-space:nowrap;}
+.sw-fade{opacity:0;transform:translateY(6px);transition:opacity .28s ease,transform .28s ease;}
+
+/* ── HERO SHOWCASE ── */
+.hero-showcase{width:min(500px,46vw);}
+.hs-card{background:rgba(255,255,255,.07);backdrop-filter:blur(28px);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:28px 28px 24px;overflow:hidden;position:relative;}
+.hs-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(118,196,66,.18),transparent 70%);pointer-events:none;border-radius:50%;}
+.hs-slides{position:relative;height:440px;}
+.hs-slide{position:absolute;inset:0;opacity:0;transform:translateY(26px);transition:opacity .46s cubic-bezier(.22,1,.36,1),transform .46s cubic-bezier(.22,1,.36,1);pointer-events:none;display:flex;flex-direction:column;align-items:center;}
+.hs-slide.active{opacity:1;transform:translateY(0);pointer-events:all;}
+.hs-slide.hs-exit{opacity:0;transform:translateY(-26px);transition:opacity .32s ease,transform .32s ease;}
+.hs-cat{display:inline-flex;align-items:center;gap:7px;background:rgba(118,196,66,.2);color:var(--accent);padding:6px 15px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px;align-self:flex-start;border:1px solid rgba(118,196,66,.28);}
+.hs-img-wrap{width:100%;height:200px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:16px;}
+.hs-img-wrap img{max-width:100%;max-height:188px;object-fit:contain;filter:drop-shadow(0 16px 30px rgba(0,0,0,.45));transition:transform .4s ease;}
+.hs-slide.active .hs-img-wrap img{animation:hsFloat 4s ease-in-out infinite;}
+@keyframes hsFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-9px) scale(1.025);}}
+.hs-glow{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:100px;height:14px;background:rgba(118,196,66,.32);border-radius:50%;filter:blur(10px);}
+.hs-name{font-size:15px;font-weight:700;color:#fff;text-align:center;margin-bottom:10px;line-height:1.45;}
+.hs-pricing{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;}
+.hs-price{font-size:26px;font-weight:900;color:var(--accent);}
+.hs-old{font-size:13px;color:rgba(255,255,255,.38);text-decoration:line-through;}
+.hs-disc{background:rgba(239,83,80,.9);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;}
+.hs-feats{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;}
+.hs-feat{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);padding:4px 11px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid rgba(255,255,255,.12);}
+.hs-add-btn{width:100%;background:var(--accent);color:#fff;border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:9px;}
+.hs-add-btn:hover{background:#5fad2e;transform:translateY(-1px);box-shadow:0 6px 18px rgba(118,196,66,.35);}
+.hs-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;}
+.hs-dots{display:flex;gap:7px;align-items:center;}
+.hs-dot{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.28);cursor:pointer;transition:all .3s ease;}
+.hs-dot.active{background:var(--accent);width:24px;}
+.hs-arr{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.7);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+.hs-arr:hover{background:rgba(255,255,255,.2);color:#fff;}
+.hs-progress{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:12px;overflow:hidden;}
+.hs-progress-bar{height:100%;background:var(--accent);border-radius:2px;width:0%;transition:width .1s linear;}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS BAR -->
+<div id="progress-bar"></div>
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="assets/images/logo/greenapple-icon.png" alt="Green Apple Logo" style="height:62px;width:auto;mix-blend-mode:multiply;">
+    <div>
+      <span class="nav-brand-name">GREEN APPLE <sup>™</sup></span>
+      <span class="nav-brand-tag">A Cool Wave</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#tvs">Smart TVs</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" title="Search"><i class="fas fa-search"></i></button>
+    <button class="nav-icon" title="Wishlist"><i class="far fa-heart"></i></button>
+    <button class="nav-icon" onclick="toggleCart()" title="Cart">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+    <a href="https://wa.me/919322598830" target="_blank" class="nav-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <button class="hamburger" onclick="toggleMob()" id="hbg"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobNav">
+  <a href="#home" onclick="closeMob()">Home</a>
+  <a href="#tvs" onclick="closeMob()">Smart TVs</a>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="https://wa.me/919322598830" target="_blank" style="color:#25D366;font-weight:700;"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-waves">
+    <svg class="hw1" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,60C360,120,720,0,1080,60C1260,90,1350,30,1440,60L1440,120L0,120Z" fill="white"/>
+      <path d="M0,60C360,120,720,0,1080,60C1260,90,1350,30,1440,60L1440,120L0,120Z" fill="white" transform="translate(720,0)"/>
+    </svg>
+    <svg class="hw2" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,40C360,100,720,0,1080,40C1260,60,1350,20,1440,40L1440,120L0,120Z" fill="white"/>
+      <path d="M0,40C360,100,720,0,1080,40C1260,60,1350,20,1440,40L1440,120L0,120Z" fill="white" transform="translate(720,0)"/>
+    </svg>
+  </div>
+  <div class="hero-particles" id="ptcls"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> GreenApple Appliances — India's Smart TV Destination</div>
+    <h1>Your Screen.<br><span class="grn">Upgraded.</span></h1>
+    <p>Premium Smart TVs. Honest Prices.<br>Free Delivery. 1-Year Warranty.</p>
+    <div class="hero-switch">
+      <span class="sw-from" id="swFrom">Old CRT TV</span>
+      <span class="sw-arr"><i class="fas fa-arrow-right"></i></span>
+      <span class="sw-to" id="swTo">4K Smart Google TV</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#tvs" class="btn-solid"><i class="fas fa-bolt"></i> Shop Now</a>
+      <a href="#categories" class="btn-ghost">Explore Deals <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num" data-count="50000">0</span><span class="stat-lbl">Happy Customers</span></div>
+      <div><span class="stat-num">4.8★</span><span class="stat-lbl">Avg Rating</span></div>
+      <div><span class="stat-num">FREE</span><span class="stat-lbl">Delivery</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-showcase">
+      <div class="hs-card">
+        <div class="hs-slides" id="hsSlides">
+
+          <div class="hs-slide active">
+            <div class="hs-cat"><i class="fas fa-tv"></i> Android Smart TV</div>
+            <div class="hs-img-wrap">
+              <img src="assets/images/products/tv2.png" alt="55in Android TV">
+              <div class="hs-glow"></div>
+            </div>
+            <div class="hs-name">55" Android 11 Smart TV</div>
+            <div class="hs-pricing">
+              <span class="hs-old">₹55,990</span>
+              <span class="hs-price">₹32,990</span>
+            </div>
+            <div class="hs-feats">
+              <span class="hs-feat">Android 11</span>
+              <span class="hs-feat">HD Ready</span>
+              <span class="hs-feat">Dolby Audio</span>
+              <span class="hs-feat">Smart OS</span>
+            </div>
+            <button class="hs-add-btn" onclick="addToCart(this,'55&quot; Android 11 Smart TV','₹26,990','assets/images/products/tv2.png')">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+
+          <div class="hs-slide">
+            <div class="hs-cat"><i class="fas fa-tv"></i> Android Smart TV</div>
+            <div class="hs-img-wrap">
+              <img src="assets/images/products/tv3.png" alt="32in Android TV">
+              <div class="hs-glow"></div>
+            </div>
+            <div class="hs-name">50" Android 11 Smart TV</div>
+            <div class="hs-pricing">
+              <span class="hs-old">₹44,990</span>
+              <span class="hs-price">₹28,990</span>
+            </div>
+            <div class="hs-feats">
+              <span class="hs-feat">Android 11</span>
+              <span class="hs-feat">HD Ready</span>
+              <span class="hs-feat">USB & HDMI</span>
+              <span class="hs-feat">Energy Saving</span>
+            </div>
+            <button class="hs-add-btn" onclick="addToCart(this,'50&quot; Android 11 Smart TV','₹21,990','assets/images/products/tv3.png')">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+
+        </div>
+        <div class="hs-progress"><div class="hs-progress-bar" id="hsProgressBar"></div></div>
+      </div>
+      <div class="hs-nav">
+        <button class="hs-arr" onclick="hsNav(-1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="hs-dots" id="hsDots">
+          <span class="hs-dot active" onclick="hsGo(0)"></span>
+          <span class="hs-dot" onclick="hsGo(1)"></span>
+        </div>
+        <button class="hs-arr" onclick="hsNav(1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="sec" id="categories">
+  <div class="sec-hd fi">
+    <span class="sec-tag">Browse By Category</span>
+    <h2 class="sec-title">Shop Our <span>Collections</span></h2>
+    <p class="sec-sub">Find the perfect product from our curated electronics lineup</p>
+  </div>
+  <div class="cat-grid fi">
+    <div class="cat-card" onclick="location.href='#tvs'">
+      <div class="cat-bg-icon"><i class="fas fa-tv"></i></div>
+      <div class="cat-body">
+        <div class="cat-icon"><i class="fas fa-tv"></i></div>
+        <div class="cat-name">Smart TVs</div>
+        <div class="cat-count">12 Products — 32" to 55"</div>
+        <button class="cat-btn">Browse TVs</button>
+      </div>
+    </div>
+    <div class="cat-card" onclick="location.href='#washing'" style="display:none">
+      <div class="cat-bg-icon"><i class="fas fa-wind"></i></div>
+      <div class="cat-body">
+        <div class="cat-icon"><i class="fas fa-wind"></i></div>
+        <div class="cat-name">Washing Machines</div>
+        <div class="cat-count">8 Products — 7.5kg to 10kg</div>
+        <button class="cat-btn">Browse Washers</button>
+      </div>
+    </div>
+    <div class="cat-card" onclick="location.href='#audio'" style="display:none">
+      <div class="cat-bg-icon"><i class="fas fa-headphones"></i></div>
+      <div class="cat-body">
+        <div class="cat-icon"><i class="fas fa-headphones-alt"></i></div>
+        <div class="cat-name">Audio</div>
+        <div class="cat-count">3 Products — Earbuds & Soundbars</div>
+        <button class="cat-btn">Browse Audio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMART TVs -->
+<section class="sec sec-alt" id="tvs">
+  <div class="sec-hd fi">
+    <span class="sec-tag">Smart Entertainment</span>
+    <h2 class="sec-title">Smart <span>TVs</span></h2>
+    <p class="sec-sub">Tap any card to see full details &amp; add to cart</p>
+  </div>
+  <div class="tv-filter-wrap fi" id="tvTabs" style="display:none">
+    <button class="tv-tab active" data-filter="all" onclick="filterTVs(this,'all')">
+      <i class="fas fa-border-all tab-icon"></i> All TVs <span class="tab-count">12</span>
+    </button>
+    <button class="tv-tab" data-filter="android" onclick="filterTVs(this,'android')">
+      <i class="fab fa-android tab-icon"></i> Android 11 <span class="tab-count">4</span>
+    </button>
+    <button class="tv-tab" data-filter="google" onclick="filterTVs(this,'google')">
+      <i class="fab fa-google tab-icon"></i> Google TV <span class="tab-count">5</span>
+    </button>
+    <button class="tv-tab" data-filter="webos" onclick="filterTVs(this,'webos')">
+      <i class="fas fa-magic tab-icon"></i> WebOS <span class="tab-count">3</span>
+    </button>
+  </div>
+  <div class="prod-grid fi" id="tvGrid">
+
+    <div class="prod-card" data-type="android">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv1.png" alt="32in Android TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">32" HD Ready Android 11 Smart TV</div>
+        <div class="prod-stars">★★★★½ <span>(128)</span></div>
+        <div class="pricing"><span class="p-cur">₹9,490</span><span class="p-old">₹19,990</span><span class="p-disc">52% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'32&quot; HD Ready Android 11 Smart TV','₹9,490','assets/images/products/tv1.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="android">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv2.png" alt="40in Android TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">40" Android 11 Smart TV</div>
+        <div class="prod-stars">★★★★½ <span>(94)</span></div>
+        <div class="pricing"><span class="p-cur">₹14,490</span><span class="p-old">₹24,990</span><span class="p-disc">42% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'40&quot; Android 11 Smart TV','₹14,490','assets/images/products/tv2.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="android">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv3.png" alt="43in Android TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">43" HD Ready Android 11 Smart TV</div>
+        <div class="prod-stars">★★★★½ <span>(217)</span></div>
+        <div class="pricing"><span class="p-cur">₹18,990</span><span class="p-old">₹28,990</span><span class="p-disc">34% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'43&quot; HD Ready Android 11 Smart TV','₹18,990','assets/images/products/tv3.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="android">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv4.png" alt="50in Android TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">50" Android 11 Smart TV</div>
+        <div class="prod-stars">★★★★½ <span>(183)</span></div>
+        <div class="pricing"><span class="p-cur">₹28,990</span><span class="p-old">₹44,990</span><span class="p-disc">36% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'50&quot; Android 11 Smart TV','₹28,990','assets/images/products/tv4.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="android">
+      <div class="prod-img-wrap">
+        <span class="badge b-new">NEW</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv7.png" alt="55in Android TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">55" Android 11 Smart TV</div>
+        <div class="prod-stars">★★★★½ <span>(61)</span></div>
+        <div class="pricing"><span class="p-cur">₹32,990</span><span class="p-old">₹55,990</span><span class="p-disc">41% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'55&quot; Android 11 Smart TV','₹32,990','assets/images/products/tv7.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="google" style="display:none">
+      <div class="prod-img-wrap">
+        <span class="badge b-new">NEW</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv-google2.png" alt="32in Google TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">32" Google TV 8GB Frameless</div>
+        <div class="prod-stars">★★★★½ <span>(76)</span></div>
+        <div class="pricing"><span class="p-cur">₹23,990</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'32&quot; Google TV 8GB Frameless','₹23,990','assets/images/products/tv-google2.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="google" style="display:none">
+      <div class="prod-img-wrap">
+        <span class="badge b-new">NEW</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv-google1.png" alt="43in Google TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">43" Google TV 8GB Frameless</div>
+        <div class="prod-stars">★★★★½ <span>(152)</span></div>
+        <div class="pricing"><span class="p-cur">₹31,990</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'43&quot; Google TV 8GB Frameless','₹31,990','assets/images/products/tv-google1.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="google" style="display:none">
+      <div class="prod-img-wrap">
+        <span class="badge b-4k">4K UHD</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv-google1.png" alt="43in 4K Google TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">43" UHD 4K Google TV 16GB</div>
+        <div class="prod-stars">★★★★½ <span>(98)</span></div>
+        <div class="pricing"><span class="p-cur">₹33,990</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'43&quot; UHD 4K Google TV 16GB','₹33,990','assets/images/products/tv-google1.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="google" style="display:none">
+      <div class="prod-img-wrap">
+        <span class="badge b-4k">4K UHD</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv-50-android.png" alt="50in 4K Google TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">50" UHD 4K Google TV 16GB</div>
+        <div class="prod-stars">★★★★½ <span>(61)</span></div>
+        <div class="pricing"><span class="p-cur">₹39,990</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'50&quot; UHD 4K Google TV 16GB','₹39,990','assets/images/products/tv-50-android.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="google" style="display:none">
+      <div class="prod-img-wrap">
+        <span class="badge b-hot">BEST</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv-55-android.png" alt="55in 4K Google TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">55" UHD 4K Google TV 16GB</div>
+        <div class="prod-stars">★★★★½ <span>(204)</span></div>
+        <div class="pricing"><span class="p-cur">₹49,990</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'55&quot; UHD 4K Google TV 16GB','₹49,990','assets/images/products/tv-55-android.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="webos" style="display:none">
+      <div class="prod-img-wrap">
+        <span class="badge b-wos">WebOS</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv1.png" alt="32in WebOS TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">32" WebOS Smart TV — Magic Remote</div>
+        <div class="prod-stars">★★★★½ <span>(87)</span></div>
+        <div class="pricing"><span class="p-cur">₹22,990</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'32&quot; WebOS TV — Magic Remote','₹22,990','assets/images/products/tv1.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="webos" style="display:none">
+      <div class="prod-img-wrap">
+        <span class="badge b-wos">WebOS</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv3.png" alt="43in WebOS TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">43" WebOS Smart TV — Magic Remote</div>
+        <div class="prod-stars">★★★★½ <span>(143)</span></div>
+        <div class="pricing"><span class="p-cur">₹29,990</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'43&quot; WebOS TV — Magic Remote','₹29,990','assets/images/products/tv3.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card" data-type="webos" style="display:none">
+      <div class="prod-img-wrap">
+        <span class="badge b-hot">TOP</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/tv-55-new.png" alt="55in 4K WebOS TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">55" UHD 4K WebOS TV — Magic Remote</div>
+        <div class="prod-stars">★★★★½ <span>(178)</span></div>
+        <div class="pricing"><span class="p-cur">₹49,990</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'55&quot; UHD 4K WebOS TV','₹49,990','assets/images/products/tv-55-new.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WASHING MACHINES -->
+<section class="sec" id="washing" style="display:none">
+  <div class="sec-hd fi">
+    <span class="sec-tag">Laundry Solutions</span>
+    <h2 class="sec-title">Washing <span>Machines</span></h2>
+    <p class="sec-sub">Tap any card to see full details &amp; add to cart</p>
+  </div>
+  <div class="prod-grid fi">
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/9kg-wm1.jpg" alt="7.5kg Washing Machine" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">7.5kg Semi-Auto — Toughened Glass Lid</div>
+        <div class="prod-stars">★★★★½ <span>(56)</span></div>
+        <div class="pricing"><span class="p-cur">₹11,691</span><span class="p-old">₹12,990</span><span class="p-disc">10% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'7.5kg Semi-Auto Glass Lid WM','₹11,691','assets/images/products/9kg-wm1.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/9kg-wm2.jpg" alt="7.5kg Washing Machine" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">7.5kg Semi-Auto Top Load</div>
+        <div class="prod-stars">★★★★½ <span>(44)</span></div>
+        <div class="pricing"><span class="p-cur">₹14,000</span><span class="p-old">₹15,000</span><span class="p-disc">7% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'7.5kg Semi-Auto Top Load WM','₹14,000','assets/images/products/9kg-wm2.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/9kg-wm3.jpg" alt="9kg Washing Machine" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">9kg Glass Lid — Air Dryer, Echo Force</div>
+        <div class="prod-stars">★★★★½ <span>(89)</span></div>
+        <div class="pricing"><span class="p-cur">₹16,191</span><span class="p-old">₹17,990</span><span class="p-disc">10% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'9kg Glass Lid Air Dryer WM','₹16,191','assets/images/products/9kg-wm3.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/9kg-wm4.jpg" alt="9kg Washing Machine" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">9kg Glass Lid — Wheels &amp; Air Dryer</div>
+        <div class="prod-stars">★★★★½ <span>(73)</span></div>
+        <div class="pricing"><span class="p-cur">₹17,991</span><span class="p-old">₹19,990</span><span class="p-disc">10% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'9kg Glass Wheels Air Dryer WM','₹17,991','assets/images/products/9kg-wm4.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/9kg-wm5.jpg" alt="9kg Washing Machine" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">9kg Echo Force — Air Dryer</div>
+        <div class="prod-stars">★★★★½ <span>(66)</span></div>
+        <div class="pricing"><span class="p-cur">₹17,991</span><span class="p-old">₹19,990</span><span class="p-disc">10% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'9kg Echo Force Air Dryer WM','₹17,991','assets/images/products/9kg-wm5.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/9kg-wm1.jpg" alt="9kg Washing Machine" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">9kg Toughened Glass — Air Jet Dryer</div>
+        <div class="prod-stars">★★★★½ <span>(51)</span></div>
+        <div class="pricing"><span class="p-cur">₹16,191</span><span class="p-old">₹17,990</span><span class="p-disc">10% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'9kg Toughened Glass Air Jet WM','₹16,191','assets/images/products/9kg-wm1.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/9kg-wm2.jpg" alt="9kg Washing Machine" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">9kg Toughened Glass — Air Jet Dryer</div>
+        <div class="prod-stars">★★★★½ <span>(48)</span></div>
+        <div class="pricing"><span class="p-cur">₹16,191</span><span class="p-old">₹17,990</span><span class="p-disc">10% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'9kg Toughened Glass Air Jet WM v2','₹16,191','assets/images/products/9kg-wm2.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-big">10KG</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/10kg-wm.png" alt="10kg Washing Machine" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">10kg Toughened Glass — Air Jet Dryer</div>
+        <div class="prod-stars">★★★★½ <span>(112)</span></div>
+        <div class="pricing"><span class="p-cur">₹19,791</span><span class="p-old">₹21,990</span><span class="p-disc">10% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'10kg Toughened Glass Air Jet WM','₹19,791','assets/images/products/10kg-wm.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AUDIO -->
+<section class="sec sec-alt" id="audio" style="display:none">
+  <div class="sec-hd fi">
+    <span class="sec-tag">Immersive Sound</span>
+    <h2 class="sec-title">Audio <span>Products</span></h2>
+    <p class="sec-sub">Tap any card to see full details &amp; add to cart</p>
+  </div>
+  <div class="prod-grid fi" style="grid-template-columns:repeat(3,1fr);">
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-off">75% OFF</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/earbuds.jpg" alt="EB 108 True Wireless Earbuds" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">DAITORA EB 108 True Wireless Earbuds — Touch Control, HD Sound</div>
+        <div class="prod-stars">★★★★★ <span>(342)</span></div>
+        <div class="pricing"><span class="p-cur">₹999</span><span class="p-old">₹3,990</span><span class="p-disc">75% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'DAITORA EB 108 True Wireless Earbuds','₹999','assets/images/products/earbuds.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-new">NEW</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/earphone.jpg" alt="Bluetooth Wired Earphone" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Bluetooth Wired Earphone — Mic, Deep Bass, HD Sound</div>
+        <div class="prod-stars">★★★★½ <span>(128)</span></div>
+        <div class="pricing"><span class="p-cur">₹999</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'Bluetooth Wired Earphone with Mic','₹999','assets/images/products/earphone.jpg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <span class="badge b-sale">SALE</span>
+        <button class="wish-btn"><i class="far fa-heart"></i></button>
+        <div class="qv"><i class="fas fa-eye"></i> Quick View</div>
+        <img src="assets/images/products/soundbar.png" alt="16W Bluetooth Soundbar" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">1008 16W Bluetooth Soundbar — Laptop &amp; Desktop</div>
+        <div class="prod-stars">★★★★½ <span>(97)</span></div>
+        <div class="pricing"><span class="p-cur">₹1,189</span><span class="p-old">₹2,499</span><span class="p-disc">52% OFF</span></div>
+        <button class="add-btn ripple-wrap" onclick="addToCart(this,'1008 16W Bluetooth Soundbar','₹1,189','assets/images/products/soundbar.png')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<div class="feat-sec fi">
+  <div class="sec-hd" style="margin-bottom:36px;">
+    <span class="sec-tag" style="color:#fff;background:rgba(255,255,255,.15);">Why Green Apple</span>
+    <h2 class="sec-title" style="color:#fff;">Why Choose <span style="color:var(--accent)">Us</span></h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,.65);">We stand behind every product with quality, trust & service</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card fi-scale"><div class="feat-icon"><i class="fas fa-shipping-fast"></i></div><div class="feat-title">Free Delivery</div><div class="feat-desc">Free shipping on all orders across India. No minimum order value required.</div></div>
+    <div class="feat-card fi-scale"><div class="feat-icon"><i class="fas fa-shield-alt"></i></div><div class="feat-title">1 Year Warranty</div><div class="feat-desc">All products include a full 1-year manufacturer warranty for complete peace of mind.</div></div>
+    <div class="feat-card fi-scale"><div class="feat-icon"><i class="fab fa-whatsapp"></i></div><div class="feat-title">24/7 WhatsApp Support</div><div class="feat-desc">Get instant help anytime via WhatsApp. Our team responds within minutes.</div></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec" id="testimonials">
+  <div class="sec-hd fi">
+    <span class="sec-tag">Customer Reviews</span>
+    <h2 class="sec-title">Loved by <span>Thousands</span></h2>
+    <p class="sec-sub">Real reviews from verified buyers across India</p>
+  </div>
+  <div class="testi-wrap">
+    <div class="testi-card">
+      <div class="testi-av">S</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-txt">"Bought the 32" Android Smart TV for my bedroom. Picture is crystal clear and setup was super easy. GreenApple Appliances is the real deal — amazing price!"</div>
+      <div class="testi-name">Shravni</div>
+      <div class="testi-role">Verified Buyer — 32" Android Smart TV</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-av">R</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-txt">"The 43" Android TV with BT & VR is phenomenal. Vivid colours, great sound, and the remote is so responsive. Fast delivery, perfect packaging. Will order again!"</div>
+      <div class="testi-name">Rushikesh</div>
+      <div class="testi-role">Verified Buyer — 43" Android Smart TV</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-av">G</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-txt">"The picture quality is stunning — can't believe this price point. GreenApple Appliances delivers premium every time. Highly recommend to all my friends and family!"</div>
+      <div class="testi-name">Gaurav Patni</div>
+      <div class="testi-role">Verified Buyer — Android Smart TV</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-av">P</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-txt">"Got the 32" Android TV for my kids' room. Works flawlessly, YouTube and apps run smooth. WhatsApp support was super helpful during setup. 10/10 experience!"</div>
+      <div class="testi-name">Priya M.</div>
+      <div class="testi-role">Verified Buyer — 32" Android Smart TV</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-av">A</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-txt">"Best Smart TV under ₹20,000 without a doubt. The screen is vibrant, Android 11 is fast, and the 1-year warranty gives total peace of mind. Thank you GreenApple Appliances!"</div>
+      <div class="testi-name">Ajay K.</div>
+      <div class="testi-role">Verified Buyer — Android Smart TV</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec sec-alt" id="about">
+  <div class="about-grid fi">
+    <div class="fi-left">
+      <span class="sec-tag">Our Story</span>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;opacity:1;transform:none;">
+        <img src="assets/images/logo/greenapple-icon.png" alt="Green Apple Logo" style="height:80px;width:auto;mix-blend-mode:multiply;display:block;">
+        <div>
+          <div style="font-size:28px;font-weight:800;color:var(--primary);letter-spacing:-0.5px;line-height:1.2;">GREEN APPLE <sup style="font-size:14px;font-weight:700;vertical-align:super;color:var(--primary);">™</sup></div>
+          <div style="font-size:11px;font-weight:600;color:var(--primary);letter-spacing:3px;text-transform:uppercase;margin-top:1px;">A Cool Wave</div>
+        </div>
+      </div>
+      <h2 class="sec-title" style="text-align:left;">Bringing <span>Premium</span><br>to Every Home</h2>
+      <p class="about-desc"><strong>GREEN APPLE™</strong> was founded by <strong>Mr. Sumeet Patni</strong> with a clear vision — to bring premium Smart TVs and home electronics to every Indian household at honest, unbeatable prices. We believe great technology should never be a luxury.</p>
+      <p class="about-desc">From our first Android Smart TV to our growing lineup of 4K displays, every GREEN APPLE™ product is backed by quality assurance, 1-year warranty, and real human support — always available on WhatsApp.</p>
+      <div class="val-chips">
+        <span class="chip">Innovation</span>
+        <span class="chip">Quality</span>
+        <span class="chip">Trust</span>
+        <span class="chip">Affordability</span>
+        <span class="chip">Made for India</span>
+      </div>
+      <a href="#contact" class="btn-solid" style="text-decoration:none;">Get in Touch <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="about-stats fi-right">
+      <div class="a-stat"><span class="a-stat-num">50K+</span><span class="a-stat-lbl">Happy Customers</span></div>
+      <div class="a-stat"><span class="a-stat-num">4.8★</span><span class="a-stat-lbl">Average Rating</span></div>
+      <div class="a-stat"><span class="a-stat-num">5+</span><span class="a-stat-lbl">Years Experience</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <h2>Get the Best Deals on WhatsApp</h2>
+  <p>Connect with us for exclusive offers, product queries & instant support</p>
+  <div class="contact-btns">
+    <a href="https://wa.me/919322598830" target="_blank" class="btn-wa"><i class="fab fa-whatsapp" style="font-size:22px;"></i> Chat on WhatsApp</a>
+    <a href="#tvs" class="btn-ghost">Browse Products</a>
+  </div>
+  <div class="contact-row">
+    <div class="c-item"><i class="fas fa-phone"></i><span>+91 93225 98830</span></div>
+    <div class="c-item"><i class="fas fa-envelope"></i><span>sumeet@greenappleappliances.com</span></div>
+    <div class="c-item"><i class="fas fa-map-marker-alt"></i><span>India</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo">
+        <img src="assets/images/logo/greenapple-icon.png" alt="Green Apple Logo" style="height:62px;width:auto;filter:brightness(0) saturate(0) invert(1);opacity:0.9;">
+        <div><div class="foot-brand">GREEN APPLE <sup>™</sup></div><div class="foot-tag">A Cool Wave</div></div>
+      </div>
+      <p class="foot-desc">Your trusted destination for premium Smart TVs in India. Unbeatable prices, 1-year warranty, free delivery & 24/7 WhatsApp support — always.</p>
+      <div class="foot-socials">
+        <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-pinterest-p"></i></a>
+        <a href="https://wa.me/919322598830" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Quick Links</h4>
+      <ul class="foot-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#tvs">Smart TVs</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Policies</h4>
+      <ul class="foot-links">
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="refund-policy.html">Refund &amp; Returns</a></li>
+        <li><a href="shipping-policy.html">Shipping Policy</a></li>
+        <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+        <li><a href="warranty-policy.html">Warranty Policy</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Connect</h4>
+      <ul class="foot-links">
+        <li><a href="tel:+919322598830"><i class="fas fa-phone" style="color:var(--accent);margin-right:7px;"></i>+91 93225 98830</a></li>
+        <li><a href="mailto:sumeet@greenappleappliances.com"><i class="fas fa-envelope" style="color:var(--accent);margin-right:7px;"></i>sumeet@greenappleappliances.com</a></li>
+        <li><a href="https://wa.me/919322598830"><i class="fab fa-whatsapp" style="color:var(--accent);margin-right:7px;"></i>WhatsApp Us</a></li>
+      </ul>
+      <div style="margin-top:18px;">
+        <div style="font-size:11px;color:rgba(255,255,255,.35);margin-bottom:8px;">Download Our App</div>
+        <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);padding:9px 14px;border-radius:8px;text-decoration:none;font-size:12.5px;border:1px solid rgba(255,255,255,.1);">
+          <i class="fab fa-google-play" style="color:var(--accent);"></i> Google Play
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy">© 2026 <span>GreenApple Appliances</span>. All rights reserved.</span>
+    <span class="foot-copy">Made with <span>♥</span> in India</span>
+  </div>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div class="qv-overlay" id="qvOverlay" onclick="closeQV()"></div>
+<div class="qv-modal" id="qvModal">
+  <button class="qv-close" onclick="closeQV()"><i class="fas fa-times"></i></button>
+  <div class="qv-modal-inner">
+    <div class="qv-img-side" id="qvImgSide">
+      <div class="qv-badge-wrap" id="qvBadge"></div>
+      <img id="qvImg" src="" alt="">
+    </div>
+    <div class="qv-info-side">
+      <div class="qv-name" id="qvName"></div>
+      <div class="qv-stars" id="qvStars"></div>
+      <div class="qv-pricing">
+        <span class="qv-price" id="qvPrice"></span>
+        <span class="qv-old" id="qvOld"></span>
+        <span class="qv-disc" id="qvDisc"></span>
+      </div>
+      <div class="qv-divider"></div>
+      <div class="qv-feat-chips" id="qvFeatChips"></div>
+      <div class="qv-divider"></div>
+      <div class="qv-highlights">
+        <div class="qv-hl"><i class="fas fa-shipping-fast"></i> Free delivery across India</div>
+        <div class="qv-hl"><i class="fas fa-shield-alt"></i> 1 Year manufacturer warranty</div>
+        <div class="qv-hl"><i class="fab fa-whatsapp"></i> 24/7 WhatsApp support</div>
+      </div>
+      <div class="qv-divider"></div>
+      <div>
+        <div class="qv-rev-title"><i class="fas fa-star" style="color:#FFC107;margin-right:5px;"></i>Customer Reviews</div>
+        <div id="qvReviews"></div>
+      </div>
+      <div class="qv-divider"></div>
+      <div class="qv-actions">
+        <button class="qv-add-btn ripple-wrap" id="qvAddBtn" onclick="qvAddToCart()">
+          <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="qv-wish-btn" id="qvWishBtn" onclick="qvToggleWish()">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919322598830" target="_blank" class="float-wa">
+  <i class="fab fa-whatsapp"></i>
+  <span class="wa-tip">Chat with us!</span>
+</a>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-hd">
+    <span class="cart-title">Your Cart <span id="cartHeaderCount" style="color:var(--text-muted);font-size:13px;font-weight:400;">(0 items)</span></span>
+    <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div id="cartBody">
+    <div class="cart-empty-state" id="cartEmptyState">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty.<br>Add some amazing products!</p>
+    </div>
+    <div class="cart-items" id="cartItemsList" style="display:none;"></div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total" id="cartTotalRow" style="display:none;">
+      <span>Total</span><span id="cartTotalAmt" style="color:var(--primary);">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="handleCheckout()"><i class="fas fa-lock"></i> Proceed to Checkout</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let cartItems = [], cartTotal = 0;
+
+// ═══════════════════════════════════════════
+//  SCROLL PROGRESS BAR
+// ═══════════════════════════════════════════
+const progressBar = document.getElementById('progress-bar');
+function updateProgress(){
+  const pct = (scrollY / (document.body.scrollHeight - innerHeight)) * 100;
+  progressBar.style.width = pct + '%';
+}
+
+// ═══════════════════════════════════════════
+//  SCROLL EVENTS (navbar + progress + spy)
+// ═══════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  updateProgress();
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+  document.getElementById('scrollTopBtn').classList.toggle('show', scrollY > 300);
+  parallaxHero();
+  updateNavSpy();
+}, {passive: true});
+
+// ═══════════════════════════════════════════
+//  PARALLAX HERO
+// ═══════════════════════════════════════════
+function parallaxHero(){
+  const hero = document.querySelector('.hero-content');
+  const vis  = document.querySelector('.hero-visual');
+  if(!hero) return;
+  const y = scrollY * 0.28;
+  hero.style.transform = `translateY(${y}px)`;
+  if(vis) vis.style.transform = `translateY(${y * 0.5}px)`;
+}
+
+// ═══════════════════════════════════════════
+//  NAV SPY — highlight active section link
+// ═══════════════════════════════════════════
+const spySections = ['home','tvs','washing','audio','about','contact'];
+function updateNavSpy(){
+  let current = '';
+  spySections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && scrollY >= el.offsetTop - 120) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = a.getAttribute('href').replace('#','');
+    a.classList.toggle('nav-active', href === current);
+  });
+}
+
+// ═══════════════════════════════════════════
+//  MOBILE NAV
+// ═══════════════════════════════════════════
+function toggleMob(){document.getElementById('mobNav').classList.toggle('open');}
+function closeMob(){document.getElementById('mobNav').classList.remove('open');}
+
+// ═══════════════════════════════════════════
+//  CART
+// ═══════════════════════════════════════════
+function toggleCart(){
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function addToCart(btn, name, price, img){
+  // Ripple on button
+  createRipple(btn, event);
+
+  // Button feedback
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+  btn.style.background = '#388E3C';
+  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1600);
+
+  // Push item
+  const num = parseInt(price.replace(/[₹,]/g,''));
+  cartItems.push({name, price, num, img});
+  cartTotal += num;
+
+  // Badge pop
+  const badge = document.getElementById('cartCount');
+  badge.textContent = cartItems.length;
+  badge.animate([{transform:'scale(1.8)',background:'#FF5252'},{transform:'scale(1)',background:'var(--accent)'}],
+    {duration:400, easing:'cubic-bezier(.34,1.56,.64,1)'});
+
+  // Toast
+  showToast(`<i class="fas fa-check-circle"></i> ${name} added to cart!`);
+  renderCart();
+}
+
+function renderCart(){
+  const list     = document.getElementById('cartItemsList');
+  const empty    = document.getElementById('cartEmptyState');
+  const hdr      = document.getElementById('cartHeaderCount');
+  const totalRow = document.getElementById('cartTotalRow');
+  const totalAmt = document.getElementById('cartTotalAmt');
+
+  hdr.textContent = `(${cartItems.length} item${cartItems.length!==1?'s':''})`;
+
+  if(!cartItems.length){
+    empty.style.display  = 'flex';
+    list.style.display   = 'none';
+    totalRow.style.display = 'none';
+    return;
+  }
+  empty.style.display    = 'none';
+  list.style.display     = 'block';
+  totalRow.style.display = 'flex';
+  totalAmt.textContent   = '₹' + cartTotal.toLocaleString('en-IN');
+
+  list.innerHTML = cartItems.map((item,i) => `
+    <div class="cart-item" style="animation:filterPop .3s ease ${i*0.06}s both">
+      <img class="ci-img" src="${item.img}" alt="${item.name}">
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">${item.price}</div>
+      </div>
+      <button class="ci-rm" onclick="removeFromCart(${i})"><i class="fas fa-trash-alt"></i></button>
+    </div>`).join('');
+}
+
+function removeFromCart(i){
+  cartTotal -= cartItems[i].num;
+  cartItems.splice(i,1);
+  document.getElementById('cartCount').textContent = cartItems.length;
+  showToast('<i class="fas fa-times-circle"></i> Item removed from cart', '#B71C1C');
+  renderCart();
+}
+
+function handleCheckout(){
+  if(!cartItems.length){ showToast('<i class="fas fa-info-circle"></i> Your cart is empty!', '#E65100'); return; }
+  showToast('<i class="fas fa-lock"></i> Redirecting to checkout…');
+}
+
+// ═══════════════════════════════════════════
+//  TOAST NOTIFICATION
+// ═══════════════════════════════════════════
+function showToast(html, bg = '#1B5E20'){
+  const tc = document.getElementById('toast-container');
+  const t  = document.createElement('div');
+  t.className = 'toast';
+  t.style.background = bg;
+  t.innerHTML = html;
+  tc.appendChild(t);
+  setTimeout(() => {
+    t.classList.add('out');
+    setTimeout(() => t.remove(), 320);
+  }, 2400);
+}
+
+// ═══════════════════════════════════════════
+//  RIPPLE EFFECT
+// ═══════════════════════════════════════════
+function createRipple(el, e){
+  const rect   = el.getBoundingClientRect();
+  const size   = Math.max(rect.width, rect.height) * 2;
+  const x      = (e ? e.clientX : rect.left + rect.width/2) - rect.left - size/2;
+  const y      = (e ? e.clientY : rect.top  + rect.height/2) - rect.top  - size/2;
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px;`;
+  el.classList.add('ripple-wrap');
+  el.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+}
+
+// Attach ripple to all buttons & CTAs
+document.querySelectorAll('.add-btn,.btn-solid,.btn-ghost,.btn-wa,.btn-grab,.btn-checkout,.tv-add-btn').forEach(btn => {
+  btn.addEventListener('click', e => createRipple(btn, e));
+});
+
+
+// ═══════════════════════════════════════════
+//  ANIMATED COUNTER
+// ═══════════════════════════════════════════
+function animCount(el, target){
+  if(el._counted) return;
+  el._counted = true;
+  let v = 0;
+  const dur = 1800, step = target / (dur / 16);
+  const t = setInterval(() => {
+    v = Math.min(v + step, target);
+    el.textContent = target >= 1000
+      ? Math.floor(v).toLocaleString('en-IN') + '+'
+      : Math.floor(v) + '+';
+    if(v >= target) clearInterval(t);
+  }, 16);
+}
+
+// ═══════════════════════════════════════════
+//  INTERSECTION OBSERVER — scroll reveals
+// ═══════════════════════════════════════════
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, idx) => {
+    if(e.isIntersecting){
+      // stagger siblings inside a grid
+      const siblings = e.target.parentElement.querySelectorAll('.fi,.fi-left,.fi-right,.fi-scale');
+      let delay = 0;
+      siblings.forEach((s,i) => { if(s === e.target) delay = (i % 4) * 80; });
+      setTimeout(() => e.target.classList.add('vis'), delay);
+      e.target.querySelectorAll('[data-count]').forEach(el => animCount(el, +el.dataset.count));
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -48px 0px'});
+
+document.querySelectorAll('.fi,.fi-left,.fi-right,.fi-scale').forEach(el => io.observe(el));
+
+// Hero stat counters
+new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting)
+      e.target.querySelectorAll('[data-count]').forEach(el => animCount(el, +el.dataset.count));
+  });
+}, {threshold: .3}).observe(document.querySelector('.hero'));
+
+// ═══════════════════════════════════════════
+//  TV FILTER
+// ═══════════════════════════════════════════
+function filterTVs(btn, type){
+  document.querySelectorAll('.tv-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#tvGrid .prod-card').forEach(c => {
+    const show = type === 'all' || c.dataset.type === type;
+    c.classList.toggle('hidden', !show);
+    if(show){ c.classList.remove('fade-filter'); void c.offsetWidth; c.classList.add('fade-filter'); }
+  });
+}
+
+// ═══════════════════════════════════════════
+//  3D CARD TILT on mousemove
+// ═══════════════════════════════════════════
+document.querySelectorAll('.prod-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r    = card.getBoundingClientRect();
+    const x    = e.clientX - r.left;
+    const y    = e.clientY - r.top;
+    const cx   = r.width  / 2;
+    const cy   = r.height / 2;
+    const rotX = ((y - cy) / cy) * -6;
+    const rotY = ((x - cx) / cx) *  6;
+    card.style.transform = `translateY(-7px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1),box-shadow .3s ease';
+    setTimeout(() => card.style.transition = '', 500);
+  });
+});
+
+// ═══════════════════════════════════════════
+//  CATEGORY CARD TILT
+// ═══════════════════════════════════════════
+document.querySelectorAll('.cat-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r  = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top)  / r.height - .5) * -10;
+    const ry = ((e.clientX - r.left) / r.width  - .5) *  10;
+    card.style.transform = `perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ═══════════════════════════════════════════
+//  WISHLIST — heart burst
+// ═══════════════════════════════════════════
+document.querySelectorAll('.wish-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    const ic = this.querySelector('i');
+    const on = ic.classList.toggle('fas');
+    ic.classList.toggle('far', !on);
+    this.style.color = on ? '#EF5350' : '';
+    this.classList.remove('burst');
+    void this.offsetWidth;
+    this.classList.add('burst');
+    if(on) showToast('<i class="fas fa-heart"></i> Added to wishlist!', '#C62828');
+  });
+});
+
+// ═══════════════════════════════════════════
+//  MAGNETIC BUTTONS (subtle cursor pull)
+// ═══════════════════════════════════════════
+document.querySelectorAll('.btn-solid,.btn-wa,.nav-wa').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r  = btn.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width/2))  * 0.22;
+    const dy = (e.clientY - (r.top  + r.height/2)) * 0.22;
+    btn.style.transform = `translate(${dx}px,${dy}px) translateY(-2px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+});
+
+// ═══════════════════════════════════════════
+//  HERO PRODUCT SHOWCASE
+// ═══════════════════════════════════════════
+(function heroShowcase(){
+  const TOTAL    = 2;
+  const DURATION = 4000; // ms per slide
+  let idx = 0, elapsed = 0, raf, lastTs;
+
+  function goTo(n){
+    const slides = document.querySelectorAll('.hs-slide');
+    const dots   = document.querySelectorAll('.hs-dot');
+    if(!slides.length) return;
+    const old = idx;
+    idx = ((n % TOTAL) + TOTAL) % TOTAL;
+    if(old === idx) return;
+    slides[old].classList.add('hs-exit');
+    slides[old].classList.remove('active');
+    setTimeout(() => slides[old].classList.remove('hs-exit'), 380);
+    slides[idx].classList.add('active');
+    dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+    elapsed = 0;
+  }
+
+  // progress bar tick
+  function tick(ts){
+    if(!lastTs) lastTs = ts;
+    elapsed += ts - lastTs;
+    lastTs = ts;
+    const pct = Math.min((elapsed / DURATION) * 100, 100);
+    const bar = document.getElementById('hsProgressBar');
+    if(bar) bar.style.width = pct + '%';
+    if(elapsed >= DURATION){ goTo(idx + 1); lastTs = null; }
+    raf = requestAnimationFrame(tick);
+  }
+
+  window.hsGo = n => { goTo(n); elapsed = 0; lastTs = null; };
+  window.hsNav = d => { goTo(idx + d); elapsed = 0; lastTs = null; };
+
+  requestAnimationFrame(ts => { lastTs = ts; raf = requestAnimationFrame(tick); });
+})();
+
+// ═══════════════════════════════════════════
+//  HERO UPGRADE SWITCHER
+// ═══════════════════════════════════════════
+(function upgradeSwitch(){
+  const pairs = [
+    { from: 'Old CRT TV',        to: '4K Smart Google TV'    },
+    { from: 'Basic LED Screen',  to: 'WebOS Magic Remote TV' },
+    { from: 'Blurry HD Display', to: 'Crystal Clear 4K UHD'  },
+    { from: 'Outdated Android',  to: 'Google TV 16GB ROM'    },
+  ];
+  let si = 0;
+  const swFrom = document.getElementById('swFrom');
+  const swTo   = document.getElementById('swTo');
+  if(!swFrom || !swTo) return;
+
+  setInterval(() => {
+    si = (si + 1) % pairs.length;
+    [swFrom, swTo].forEach(el => { el.classList.add('sw-fade'); });
+    setTimeout(() => {
+      swFrom.textContent = pairs[si].from;
+      swTo.textContent   = pairs[si].to;
+      [swFrom, swTo].forEach(el => el.classList.remove('sw-fade'));
+    }, 280);
+  }, 3200);
+})();
+
+// ═══════════════════════════════════════════
+//  PARTICLES
+// ═══════════════════════════════════════════
+(function particles(){
+  const c = document.getElementById('ptcls');
+  for(let i = 0; i < 20; i++){
+    const p = document.createElement('div');
+    p.className = 'ptcl';
+    p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;`
+      + `width:${Math.random()*8+2}px;height:${Math.random()*8+2}px;`
+      + `animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*6}s;`;
+    c.appendChild(p);
+  }
+})();
+
+// ═══════════════════════════════════════════
+//  QUICK VIEW MODAL
+// ═══════════════════════════════════════════
+let _qvCart = { name:'', price:'', img:'' };
+
+// Product feature sets by category
+const QV_FEATS = {
+  tv:    ['LED Display','HDMI & USB Ports','Dolby Audio','Smart OS','Wide Viewing Angle','Energy Saving A+'],
+  wm:    ['Semi-Automatic','Toughened Glass Lid','Air Jet Dryer','Rust-Proof Body','High RPM Spin','Water Efficient'],
+  audio: ['Deep Bass Driver','Noise Isolation','Built-in Mic','Lightweight Design','Secure Ear Fit','HD Clear Sound'],
+};
+
+// Review pool
+const QV_REVS = [
+  {n:'Rahul M.',   s:5, t:'Excellent product! Great build quality and works perfectly. Highly recommend to everyone!'},
+  {n:'Priya S.',   s:5, t:'Amazing value for money. Delivery was super fast and packaging was perfect.'},
+  {n:'Ajay K.',    s:5, t:'Very satisfied with this purchase. Exactly as described — will definitely buy again!'},
+  {n:'Sneha P.',   s:4, t:'Good product overall, works as expected. Customer support on WhatsApp was very helpful.'},
+  {n:'Vikram R.',  s:5, t:'Superb quality! Green Apple never disappoints. Outstanding value at this price point.'},
+  {n:'Meera T.',   s:5, t:'Best purchase this year — the product exceeded all my expectations. Absolutely love it!'},
+  {n:'Kiran B.',   s:5, t:'Crystal clear quality. Easy to set up and performance is top-notch. Very happy!'},
+  {n:'Deepa S.',   s:4, t:'Really happy with my purchase. Sturdy build and great features for the price.'},
+  {n:'Saurabh P.', s:5, t:'Fast delivery, great packaging, exactly what I needed. Green Apple is the best!'},
+  {n:'Anita R.',   s:5, t:'Superb performance and looks great. The price-to-quality ratio is unmatched!'},
+];
+
+function qvDetectCat(imgSrc, nameText){
+  const s = (imgSrc + nameText).toLowerCase();
+  if(s.includes('wm') || s.includes('wash') || s.includes('kg-w') || s.includes('10kg')) return 'wm';
+  if(s.includes('earb') || s.includes('earp') || s.includes('sound') || s.includes('audio')) return 'audio';
+  return 'tv';
+}
+
+// Event delegation — .qv button OR click on product image
+document.addEventListener('click', e => {
+  if(e.target.closest('.wish-btn') || e.target.closest('.add-btn')) return;
+  const qv      = e.target.closest('.qv');
+  const imgWrap = e.target.closest('.prod-img-wrap');
+  const target  = qv || imgWrap;
+  if(!target) return;
+  e.stopPropagation();
+  const card = target.closest('.prod-card');
+  if(card) openQV(card);
+});
+
+function openQV(card){
+  const img   = card.querySelector('.prod-img-wrap img');
+  const badge = card.querySelector('.badge');
+  const name  = card.querySelector('.prod-name');
+  const stars = card.querySelector('.prod-stars');
+  const pCur  = card.querySelector('.p-cur');
+  const pOld  = card.querySelector('.p-old');
+  const pDisc = card.querySelector('.p-disc');
+
+  // Image with re-trigger animation
+  const qvImg = document.getElementById('qvImg');
+  qvImg.src = img ? img.src : '';
+  qvImg.alt = name ? name.textContent : '';
+  qvImg.style.animation = 'none'; void qvImg.offsetWidth; qvImg.style.animation = '';
+
+  document.getElementById('qvBadge').innerHTML   = badge ? badge.outerHTML   : '';
+  document.getElementById('qvName').textContent  = name  ? name.textContent  : '';
+  document.getElementById('qvStars').innerHTML   = stars ? stars.innerHTML   : '';
+  document.getElementById('qvPrice').textContent = pCur  ? pCur.textContent  : '';
+  document.getElementById('qvOld').textContent   = pOld  ? pOld.textContent  : '';
+  document.getElementById('qvDisc').textContent  = pDisc ? pDisc.textContent : '';
+  document.getElementById('qvOld').style.display  = pOld  ? '' : 'none';
+  document.getElementById('qvDisc').style.display = pDisc ? '' : 'none';
+
+  // Product feature chips
+  const cat   = qvDetectCat(img ? img.src : '', name ? name.textContent : '');
+  const feats = QV_FEATS[cat];
+  document.getElementById('qvFeatChips').innerHTML =
+    feats.map(f => `<span class="qv-feat-chip">${f}</span>`).join('');
+
+  // Reviews — pick 2 deterministically by product name hash
+  const hash = (name ? name.textContent : 'x').split('').reduce((a,c) => a + c.charCodeAt(0), 0);
+  const r1 = QV_REVS[hash % QV_REVS.length];
+  const r2 = QV_REVS[(hash + 4) % QV_REVS.length];
+  document.getElementById('qvReviews').innerHTML = [r1, r2].map(r => `
+    <div class="qv-rev">
+      <div class="qv-rev-top">
+        <span class="qv-rev-name">${r.n}</span>
+        <span class="qv-rev-stars">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</span>
+      </div>
+      <div class="qv-rev-txt">"${r.t}"</div>
+    </div>`).join('');
+
+  // Store for cart
+  _qvCart = {
+    name:  name ? name.textContent : '',
+    price: pCur ? pCur.textContent : '',
+    img:   img  ? img.src          : ''
+  };
+
+  // Reset wish button
+  const wb = document.getElementById('qvWishBtn');
+  wb.querySelector('i').className = 'far fa-heart';
+  wb.style.color = ''; wb.style.borderColor = '';
+
+  document.getElementById('qvOverlay').classList.add('open');
+  document.getElementById('qvModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQV(){
+  document.getElementById('qvOverlay').classList.remove('open');
+  document.getElementById('qvModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function qvAddToCart(){
+  const btn = document.getElementById('qvAddBtn');
+  createRipple(btn, event);
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+  btn.style.background = '#388E3C';
+  const num = parseInt(_qvCart.price.replace(/[₹,]/g,''));
+  cartItems.push({name:_qvCart.name, price:_qvCart.price, num, img:_qvCart.img});
+  cartTotal += num;
+  const badge = document.getElementById('cartCount');
+  badge.textContent = cartItems.length;
+  badge.animate(
+    [{transform:'scale(1.8)',background:'#FF5252'},{transform:'scale(1)',background:'var(--accent)'}],
+    {duration:400, easing:'cubic-bezier(.34,1.56,.64,1)'}
+  );
+  showToast(`<i class="fas fa-check-circle"></i> ${_qvCart.name.substring(0,32)}… added!`);
+  renderCart();
+  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1500);
+}
+
+function qvToggleWish(){
+  const btn = document.getElementById('qvWishBtn');
+  const ic  = btn.querySelector('i');
+  const on  = ic.classList.toggle('fas');
+  ic.classList.toggle('far', !on);
+  btn.style.color = on ? '#EF5350' : '';
+  btn.style.borderColor = on ? '#EF5350' : '';
+  if(on) showToast('<i class="fas fa-heart"></i> Added to wishlist!', '#C62828');
+}
+
+// Close on Escape key
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeQV();
+});
+
+// ═══════════════════════════════════════════
+//  SMOOTH IMAGE LOAD FADE-IN
+// ═══════════════════════════════════════════
+document.querySelectorAll('.prod-img-wrap img').forEach(img => {
+  img.style.opacity = '0';
+  img.style.transition = 'opacity .45s ease';
+  if(img.complete) { img.style.opacity = '1'; }
+  else img.addEventListener('load', () => img.style.opacity = '1');
+});
+</script>
+</body>
+</html>
