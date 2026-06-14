@@ -214,6 +214,7 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);ove
 .add-btn{width:100%;background:var(--gradient);color:#fff;border:none;padding:10px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:7px;}
 .add-btn:hover{opacity:.88;transform:translateY(-1px);}
 .add-btn:active{transform:scale(.97);}
+.btn-in-cart,.btn-in-cart:hover{background:#2E7D32 !important;opacity:.9;cursor:default;transform:none !important;box-shadow:none !important;}
 
 /* ── FEATURES ── */
 .feat-sec{background:var(--gradient);padding:60px 5%;}
@@ -1450,28 +1451,53 @@ function toggleCart(){
   document.getElementById('cartOverlay').classList.toggle('open');
 }
 
+// ── button registry: name → [btn elements]
+const _btnMap = new Map();
+function initAddButtons(){
+  document.querySelectorAll('[onclick^="addToCart"]').forEach(btn => {
+    const m = btn.getAttribute('onclick').match(/addToCart\(this,'([^']+)'/);
+    if(!m) return;
+    const name = m[1];
+    if(!_btnMap.has(name)) _btnMap.set(name, []);
+    _btnMap.get(name).push(btn);
+  });
+}
+function markAddButtons(name, inCart){
+  (_btnMap.get(name)||[]).forEach(btn => {
+    if(inCart){
+      btn.innerHTML = '<i class="fas fa-check"></i> In Cart';
+      btn.classList.add('btn-in-cart');
+    } else {
+      btn.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+      btn.classList.remove('btn-in-cart');
+    }
+  });
+}
+
 function addToCart(btn, name, price, img){
-  // Ripple on button
+  // Already in cart — shake and bail
+  if(cartItems.some(i => i.name === name)){
+    btn.animate(
+      [{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],
+      {duration:300}
+    );
+    showToast('<i class="fas fa-info-circle"></i> Already in your cart!', '#E65100');
+    return;
+  }
+
   createRipple(btn, event);
 
-  // Button feedback
-  const orig = btn.innerHTML;
-  btn.innerHTML = '<i class="fas fa-check"></i> Added!';
-  btn.style.background = '#388E3C';
-  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1600);
-
-  // Push item
   const num = parseInt(price.replace(/[₹,]/g,''));
   cartItems.push({name, price, num, img});
   cartTotal += num;
 
-  // Badge pop
+  markAddButtons(name, true);
+
   const badge = document.getElementById('cartCount');
   badge.textContent = cartItems.length;
   badge.animate([{transform:'scale(1.8)',background:'#FF5252'},{transform:'scale(1)',background:'var(--accent)'}],
     {duration:400, easing:'cubic-bezier(.34,1.56,.64,1)'});
 
-  // Toast
   showToast(`<i class="fas fa-check-circle"></i> ${name} added to cart!`);
   renderCart();
 }
@@ -1508,9 +1534,11 @@ function renderCart(){
 }
 
 function removeFromCart(i){
+  const removedName = cartItems[i].name;
   cartTotal -= cartItems[i].num;
   cartItems.splice(i,1);
   document.getElementById('cartCount').textContent = cartItems.length;
+  markAddButtons(removedName, false);
   showToast('<i class="fas fa-times-circle"></i> Item removed from cart', '#B71C1C');
   renderCart();
 }
@@ -1869,6 +1897,16 @@ function openQV(card){
   document.getElementById('qvOverlay').classList.add('open');
   document.getElementById('qvModal').classList.add('open');
   document.body.style.overflow = 'hidden';
+
+  // Reflect in-cart state on QV add button
+  const qvAddBtn = document.getElementById('qvAddBtn');
+  if(cartItems.some(i => i.name === _qvCart.name)){
+    qvAddBtn.innerHTML = '<i class="fas fa-check"></i> In Cart';
+    qvAddBtn.classList.add('btn-in-cart');
+  } else {
+    qvAddBtn.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+    qvAddBtn.classList.remove('btn-in-cart');
+  }
 }
 
 function closeQV(){
@@ -1879,13 +1917,21 @@ function closeQV(){
 
 function qvAddToCart(){
   const btn = document.getElementById('qvAddBtn');
+  if(cartItems.some(i => i.name === _qvCart.name)){
+    btn.animate(
+      [{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],
+      {duration:300}
+    );
+    showToast('<i class="fas fa-info-circle"></i> Already in your cart!', '#E65100');
+    return;
+  }
   createRipple(btn, event);
-  const orig = btn.innerHTML;
-  btn.innerHTML = '<i class="fas fa-check"></i> Added!';
-  btn.style.background = '#388E3C';
   const num = parseInt(_qvCart.price.replace(/[₹,]/g,''));
   cartItems.push({name:_qvCart.name, price:_qvCart.price, num, img:_qvCart.img});
   cartTotal += num;
+  markAddButtons(_qvCart.name, true);
+  btn.innerHTML = '<i class="fas fa-check"></i> In Cart';
+  btn.classList.add('btn-in-cart');
   const badge = document.getElementById('cartCount');
   badge.textContent = cartItems.length;
   badge.animate(
@@ -1894,7 +1940,6 @@ function qvAddToCart(){
   );
   showToast(`<i class="fas fa-check-circle"></i> ${_qvCart.name.substring(0,32)}… added!`);
   renderCart();
-  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1500);
 }
 
 function qvToggleWish(){
@@ -2116,6 +2161,7 @@ async function doChangePassword(){
 
 // Init on load
 (function init(){
+  initAddButtons();
   renderNavUser();
   // Silently verify session is still valid
   const user = getUser();
