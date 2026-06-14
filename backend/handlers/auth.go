@@ -101,7 +101,7 @@ func Login(w http.ResponseWriter, r *http.Request) {
 		passwordChanged bool
 	)
 	err := db.DB.QueryRow(
-		`SELECT id, password_hash, name, phone, role, is_active, password_changed FROM users WHERE email = ?`,
+		`SELECT id, password_hash, name, COALESCE(phone,''), role, is_active, password_changed FROM users WHERE email = ?`,
 		req.Email,
 	).Scan(&id, &passwordHash, &name, &phone, &role, &isActive, &passwordChanged)
 	if err == sql.ErrNoRows {

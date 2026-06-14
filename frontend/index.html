@@ -1321,8 +1321,8 @@ footer{background:#081209;padding:60px 5% 28px;}
     <div class="modal-logo"><img src="assets/images/logo/green-apple.png" alt="GreenApple"></div>
     <h3 style="font-size:17px;font-weight:800;color:var(--primary);margin-bottom:6px;text-align:center">Set Your Password</h3>
     <p style="font-size:13px;color:var(--text-light);text-align:center;margin-bottom:20px">Welcome! Please set a secure password before continuing.</p>
-    <input class="auth-field" type="password" id="cpNew" placeholder="New password (min 6 chars)">
-    <input class="auth-field" type="password" id="cpConfirm" placeholder="Confirm new password">
+    <input class="auth-field" type="password" id="cpNew" placeholder="New password (min 6 chars)" onkeydown="if(event.key==='Enter')doChangePassword()">
+    <input class="auth-field" type="password" id="cpConfirm" placeholder="Confirm new password" onkeydown="if(event.key==='Enter')doChangePassword()">
     <div id="cpErr" class="auth-err"></div>
     <button class="auth-submit" onclick="doChangePassword()"><i class="fas fa-lock"></i> Set Password &amp; Continue</button>
   </div>
@@ -1340,16 +1340,16 @@ footer{background:#081209;padding:60px 5% 28px;}
     <div id="authErr" class="auth-err"></div>
     <!-- Login form -->
     <div id="formLogin">
-      <input class="auth-field" type="email" id="loginEmail" placeholder="Email address" autocomplete="email">
-      <input class="auth-field" type="password" id="loginPass" placeholder="Password" autocomplete="current-password">
+      <input class="auth-field" type="email" id="loginEmail" placeholder="Email address" autocomplete="email" onkeydown="if(event.key==='Enter')doLogin()">
+      <input class="auth-field" type="password" id="loginPass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
       <button class="auth-submit" onclick="doLogin()">Login &rarr;</button>
     </div>
     <!-- Signup form -->
     <div id="formSignup" style="display:none">
-      <input class="auth-field" type="text" id="signupName" placeholder="Full name">
-      <input class="auth-field" type="email" id="signupEmail" placeholder="Email address" autocomplete="email">
-      <input class="auth-field" type="tel" id="signupPhone" placeholder="Mobile number">
-      <input class="auth-field" type="password" id="signupPass" placeholder="Password (min 6 chars)" autocomplete="new-password">
+      <input class="auth-field" type="text" id="signupName" placeholder="Full name" onkeydown="if(event.key==='Enter')doSignup()">
+      <input class="auth-field" type="email" id="signupEmail" placeholder="Email address" autocomplete="email" onkeydown="if(event.key==='Enter')doSignup()">
+      <input class="auth-field" type="tel" id="signupPhone" placeholder="Mobile number" onkeydown="if(event.key==='Enter')doSignup()">
+      <input class="auth-field" type="password" id="signupPass" placeholder="Password (min 6 chars)" autocomplete="new-password" onkeydown="if(event.key==='Enter')doSignup()">
       <button class="auth-submit" onclick="doSignup()">Create Account &rarr;</button>
     </div>
   </div>
