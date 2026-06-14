@@ -46,7 +46,7 @@ services:
     expose:
       - "8080"
     volumes:
-      - ./backend/data:/app/data
+      - ./data:/app/data
     environment:
       - TZ=Asia/Kolkata
       - PORT=8080

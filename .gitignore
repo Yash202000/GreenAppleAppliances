@@ -6,7 +6,7 @@ certbot-conf/
 certbot-www/
 
 # SQLite database
-backend/data/
+data/
 
 # Go build artifacts
 backend/server
