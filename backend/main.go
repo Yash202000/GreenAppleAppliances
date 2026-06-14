@@ -3,12 +3,13 @@ package main
 import (
 	"greenapple-backend/db"
 	"greenapple-backend/handlers"
+	"greenapple-backend/middleware"
 	"log"
 	"net/http"
 	"os"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/go-chi/chi/v5/middleware"
+	chiMiddleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 )
 
@@ -16,23 +17,50 @@ func main() {
 	db.Init()
 
 	r := chi.NewRouter()
-	r.Use(middleware.Logger)
-	r.Use(middleware.Recoverer)
+	r.Use(chiMiddleware.Logger)
+	r.Use(chiMiddleware.Recoverer)
 	r.Use(cors.Handler(cors.Options{
-		AllowedOrigins: []string{"https://greenappleappliances.com"},
-		AllowedMethods: []string{"GET", "POST", "OPTIONS"},
-		AllowedHeaders: []string{"Content-Type", "Authorization"},
-		MaxAge:         300,
+		AllowedOrigins:   []string{"https://greenappleappliances.com", "http://localhost"},
+		AllowedMethods:   []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Content-Type", "Authorization"},
+		AllowCredentials: true,
+		MaxAge:           300,
 	}))
 
+	// Public
 	r.Get("/api/health", handlers.Health)
+	r.Get("/api/products", handlers.ListProducts)
 
-	// Razorpay payment routes
+	// Auth
+	r.Post("/api/auth/signup", handlers.Signup)
+	r.Post("/api/auth/login", handlers.Login)
+	r.Post("/api/auth/logout", handlers.Logout)
+	r.With(middleware.RequireAuth).Get("/api/auth/me", handlers.Me)
+
+	// Orders — create/verify accept both guest and auth users
 	r.Post("/api/orders/create", handlers.CreateOrder)
 	r.Post("/api/orders/verify", handlers.VerifyPayment)
+	r.With(middleware.RequireAuth).Get("/api/orders/mine", handlers.MyOrders)
 
-	// BFL serial number validation
+	// BFL serial validation
 	r.Post("/api/serial/validate", handlers.ValidateSerial)
+
+	// Admin routes — require auth + admin role
+	r.Group(func(r chi.Router) {
+		r.Use(middleware.RequireAuth)
+		r.Use(middleware.RequireAdmin)
+
+		r.Get("/api/admin/stats", handlers.AdminStats)
+		r.Get("/api/admin/orders", handlers.AdminListOrders)
+		r.Patch("/api/admin/orders/{id}/status", handlers.AdminUpdateOrderStatus)
+		r.Get("/api/admin/users", handlers.AdminListUsers)
+		r.Patch("/api/admin/users/{id}/toggle", handlers.AdminToggleUser)
+
+		r.Get("/api/admin/products", handlers.AdminListProducts)
+		r.Post("/api/products", handlers.CreateProduct)
+		r.Put("/api/products/{id}", handlers.UpdateProduct)
+		r.Delete("/api/products/{id}", handlers.DeleteProduct)
+	})
 
 	port := os.Getenv("PORT")
 	if port == "" {

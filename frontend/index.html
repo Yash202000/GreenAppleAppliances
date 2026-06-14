@@ -457,6 +457,33 @@ footer{background:#081209;padding:60px 5% 28px;}
 .hs-arr:hover{background:rgba(255,255,255,.2);color:#fff;}
 .hs-progress{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:12px;overflow:hidden;}
 .hs-progress-bar{height:100%;background:var(--accent);border-radius:2px;width:0%;transition:width .1s linear;}
+
+/* ── AUTH MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:#fff;border-radius:20px;width:100%;max-width:420px;padding:36px 32px;box-shadow:0 20px 60px rgba(0,0,0,.2);transform:translateY(20px);transition:transform .3s cubic-bezier(.34,1.56,.64,1);position:relative;}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border:none;background:#f5f5f5;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+.modal-close:hover{background:#FFE0E0;color:#EF5350;}
+.modal-logo{display:flex;justify-content:center;margin-bottom:18px;}
+.modal-logo img{height:48px;}
+.auth-tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px;}
+.auth-tab{flex:1;padding:10px;font-size:13.5px;font-weight:600;background:#f8f8f8;border:none;cursor:pointer;transition:var(--tr);font-family:'Poppins',sans-serif;}
+.auth-tab.active{background:var(--primary);color:#fff;}
+.auth-field{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;font-family:'Poppins',sans-serif;transition:var(--tr);margin-bottom:12px;outline:none;}
+.auth-field:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(27,94,32,.1);}
+.auth-submit{width:100%;background:var(--gradient);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);margin-top:4px;}
+.auth-submit:hover{opacity:.9;transform:translateY(-1px);}
+.auth-err{color:#c62828;font-size:12.5px;margin-bottom:8px;min-height:18px;}
+.nav-user-btn{display:flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--border);color:var(--text);padding:7px 14px;border-radius:30px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);}
+.nav-user-btn:hover{border-color:var(--primary);color:var(--primary);}
+.nav-user-btn .avatar{width:26px;height:26px;border-radius:50%;background:var(--gradient);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+/* ── CHECKOUT MODAL ── */
+.co-section{margin-bottom:14px;}
+.co-label{font-size:12px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.co-summary{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:13.5px;}
+.co-row{display:flex;justify-content:space-between;padding:4px 0;}
+.co-row.total{font-weight:700;font-size:15px;border-top:1px solid var(--border);margin-top:6px;padding-top:8px;}
 </style>
 </head>
 <body>
@@ -489,6 +516,7 @@ footer{background:#081209;padding:60px 5% 28px;}
       <span class="cart-badge" id="cartCount">0</span>
     </button>
     <a href="https://wa.me/919322598830" target="_blank" class="nav-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <div id="navUserArea"></div>
     <button class="hamburger" onclick="toggleMob()" id="hbg"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -500,6 +528,7 @@ footer{background:#081209;padding:60px 5% 28px;}
   <a href="#about" onclick="closeMob()">About</a>
   <a href="#contact" onclick="closeMob()">Contact</a>
   <a href="https://wa.me/919322598830" target="_blank" style="color:#25D366;font-weight:700;"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+  <a href="/account.html" style="color:var(--primary);font-weight:600;" id="mobAccountLink" onclick="closeMob()"><i class="fas fa-user"></i> My Account</a>
 </div>
 
 <!-- HERO -->
@@ -1286,6 +1315,60 @@ footer{background:#081209;padding:60px 5% 28px;}
   </div>
 </div>
 
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authOverlay" onclick="if(event.target===this)closeAuthModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-logo"><img src="assets/images/logo/green-apple.png" alt="GreenApple"></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Create Account</button>
+    </div>
+    <div id="authErr" class="auth-err"></div>
+    <!-- Login form -->
+    <div id="formLogin">
+      <input class="auth-field" type="email" id="loginEmail" placeholder="Email address" autocomplete="email">
+      <input class="auth-field" type="password" id="loginPass" placeholder="Password" autocomplete="current-password">
+      <button class="auth-submit" onclick="doLogin()">Login &rarr;</button>
+    </div>
+    <!-- Signup form -->
+    <div id="formSignup" style="display:none">
+      <input class="auth-field" type="text" id="signupName" placeholder="Full name">
+      <input class="auth-field" type="email" id="signupEmail" placeholder="Email address" autocomplete="email">
+      <input class="auth-field" type="tel" id="signupPhone" placeholder="Mobile number">
+      <input class="auth-field" type="password" id="signupPass" placeholder="Password (min 6 chars)" autocomplete="new-password">
+      <button class="auth-submit" onclick="doSignup()">Create Account &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT CONFIRM MODAL -->
+<div class="modal-overlay" id="checkoutOverlay" onclick="if(event.target===this)closeCheckoutModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCheckoutModal()"><i class="fas fa-times"></i></button>
+    <h3 style="font-size:18px;font-weight:800;margin-bottom:18px;color:var(--primary)"><i class="fas fa-lock" style="margin-right:8px"></i>Confirm Order</h3>
+    <div class="co-section">
+      <div class="co-label">Order Summary</div>
+      <div class="co-summary" id="coSummary"></div>
+    </div>
+    <div class="co-section">
+      <div class="co-label">Delivery Details</div>
+      <input class="auth-field" id="coName" placeholder="Full name" style="margin-bottom:8px">
+      <input class="auth-field" id="coEmail" placeholder="Email" type="email" style="margin-bottom:8px">
+      <input class="auth-field" id="coPhone" placeholder="Mobile number" type="tel" style="margin-bottom:8px">
+      <input class="auth-field" id="coAddress" placeholder="Delivery address" style="margin-bottom:0">
+    </div>
+    <div id="coErr" class="auth-err"></div>
+    <button class="auth-submit" id="coProceedBtn" onclick="proceedToRazorpay()">
+      <i class="fas fa-lock"></i> Pay Securely
+    </button>
+    <p style="text-align:center;font-size:11.5px;color:var(--text-muted);margin-top:10px">
+      <i class="fas fa-shield-alt"></i> Secured by Razorpay · 256-bit SSL
+    </p>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 // ═══════════════════════════════════════════
 //  STATE
@@ -1421,7 +1504,9 @@ function removeFromCart(i){
 
 function handleCheckout(){
   if(!cartItems.length){ showToast('<i class="fas fa-info-circle"></i> Your cart is empty!', '#E65100'); return; }
-  showToast('<i class="fas fa-lock"></i> Redirecting to checkout…');
+  const user = getUser();
+  if(!user){ openAuthModal(); return; }
+  openCheckoutModal(user);
 }
 
 // ═══════════════════════════════════════════
@@ -1811,8 +1896,185 @@ function qvToggleWish(){
 
 // Close on Escape key
 document.addEventListener('keydown', e => {
-  if(e.key === 'Escape') closeQV();
+  if(e.key === 'Escape'){ closeQV(); closeAuthModal(); closeCheckoutModal(); }
 });
+
+// ═══════════════════════════════════════════
+//  AUTH — user stored in localStorage
+// ═══════════════════════════════════════════
+function getUser(){ try{ return JSON.parse(localStorage.getItem('ga_user')); }catch(e){ return null; } }
+function setUser(u){ localStorage.setItem('ga_user', JSON.stringify(u)); }
+function clearUser(){ localStorage.removeItem('ga_user'); }
+
+function renderNavUser(){
+  const area = document.getElementById('navUserArea');
+  const mobLink = document.getElementById('mobAccountLink');
+  const user = getUser();
+  if(user){
+    const initial = user.name ? user.name[0].toUpperCase() : 'U';
+    area.innerHTML = `<button class="nav-user-btn" onclick="window.location.href='/account.html'">
+      <span class="avatar">${initial}</span> ${user.name.split(' ')[0]}
+    </button>`;
+    if(mobLink) mobLink.style.display = '';
+  } else {
+    area.innerHTML = `<button class="nav-user-btn" onclick="openAuthModal()"><i class="fas fa-user"></i> Login</button>`;
+    if(mobLink) mobLink.style.display = 'none';
+  }
+}
+
+function openAuthModal(){ document.getElementById('authOverlay').classList.add('open'); }
+function closeAuthModal(){ document.getElementById('authOverlay').classList.remove('open'); document.getElementById('authErr').textContent = ''; }
+
+function switchAuthTab(tab){
+  document.getElementById('formLogin').style.display  = tab==='login'  ? '' : 'none';
+  document.getElementById('formSignup').style.display = tab==='signup' ? '' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active',  tab==='login');
+  document.getElementById('tabSignup').classList.toggle('active', tab==='signup');
+  document.getElementById('authErr').textContent = '';
+}
+
+async function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  document.getElementById('authErr').textContent = '';
+  if(!email||!pass){ document.getElementById('authErr').textContent = 'Please fill all fields.'; return; }
+  try{
+    const res = await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
+    const data = await res.json();
+    if(!res.ok){ document.getElementById('authErr').textContent = data.error || 'Login failed'; return; }
+    setUser(data.user);
+    renderNavUser();
+    closeAuthModal();
+    showToast(`<i class="fas fa-check-circle"></i> Welcome back, ${data.user.name.split(' ')[0]}!`);
+    if(_checkoutAfterLogin){ _checkoutAfterLogin = false; openCheckoutModal(data.user); }
+  } catch(e){ document.getElementById('authErr').textContent = 'Network error. Please try again.'; }
+}
+
+async function doSignup(){
+  const name  = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const phone = document.getElementById('signupPhone').value.trim();
+  const pass  = document.getElementById('signupPass').value;
+  document.getElementById('authErr').textContent = '';
+  if(!name||!email||!pass){ document.getElementById('authErr').textContent = 'Name, email and password are required.'; return; }
+  try{
+    const res = await fetch('/api/auth/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,phone,password:pass})});
+    const data = await res.json();
+    if(!res.ok){ document.getElementById('authErr').textContent = data.error || 'Signup failed'; return; }
+    setUser(data.user);
+    renderNavUser();
+    closeAuthModal();
+    showToast(`<i class="fas fa-check-circle"></i> Welcome, ${data.user.name.split(' ')[0]}! Account created.`);
+    if(_checkoutAfterLogin){ _checkoutAfterLogin = false; openCheckoutModal(data.user); }
+  } catch(e){ document.getElementById('authErr').textContent = 'Network error. Please try again.'; }
+}
+
+let _checkoutAfterLogin = false;
+function openAuthModal(){
+  _checkoutAfterLogin = cartItems.length > 0;
+  document.getElementById('authOverlay').classList.add('open');
+}
+
+// ═══════════════════════════════════════════
+//  CHECKOUT + RAZORPAY
+// ═══════════════════════════════════════════
+let _rzpKeyId = '';
+
+function openCheckoutModal(user){
+  document.getElementById('coName').value    = user.name  || '';
+  document.getElementById('coEmail').value   = user.email || '';
+  document.getElementById('coPhone').value   = user.phone || '';
+  document.getElementById('coAddress').value = '';
+
+  const summary = cartItems.map(i =>
+    `<div class="co-row"><span>${i.name.substring(0,36)}</span><span>${i.price}</span></div>`
+  ).join('') +
+  `<div class="co-row total"><span>Total</span><span>₹${cartTotal.toLocaleString('en-IN')}</span></div>`;
+
+  document.getElementById('coSummary').innerHTML = summary;
+  document.getElementById('coErr').textContent = '';
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+
+function closeCheckoutModal(){ document.getElementById('checkoutOverlay').classList.remove('open'); }
+
+async function proceedToRazorpay(){
+  const name    = document.getElementById('coName').value.trim();
+  const email   = document.getElementById('coEmail').value.trim();
+  const phone   = document.getElementById('coPhone').value.trim();
+  const address = document.getElementById('coAddress').value.trim();
+  document.getElementById('coErr').textContent = '';
+
+  if(!name||!email||!phone||!address){
+    document.getElementById('coErr').textContent = 'Please fill all delivery details.';
+    return;
+  }
+
+  const btn = document.getElementById('coProceedBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing…';
+
+  try{
+    const amountPaise = cartTotal * 100;
+    const productInfo = JSON.stringify(cartItems.map(i=>({name:i.name,price:i.price})));
+
+    const res = await fetch('/api/orders/create',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({amount:amountPaise, customerName:name, customerEmail:email, customerPhone:phone, productInfo})
+    });
+    const order = await res.json();
+    if(!res.ok){ document.getElementById('coErr').textContent = order.error || 'Could not create order'; btn.disabled=false; btn.innerHTML='<i class="fas fa-lock"></i> Pay Securely'; return; }
+
+    closeCheckoutModal();
+
+    const rzp = new Razorpay({
+      key:         order.keyId,
+      amount:      order.amount,
+      currency:    order.currency,
+      order_id:    order.orderId,
+      name:        'GreenApple Appliances',
+      description: 'Smart TV & Electronics Purchase',
+      image:       '/assets/images/logo/green-apple.png',
+      prefill:     { name, email, contact: phone },
+      notes:       { address },
+      theme:       { color: '#2E7D32' },
+      handler: async function(response){
+        try{
+          await fetch('/api/orders/verify',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({
+              razorpayOrderId:   response.razorpay_order_id,
+              razorpayPaymentId: response.razorpay_payment_id,
+              razorpaySignature: response.razorpay_signature
+            })
+          });
+        } catch(e){ /* best-effort verify */ }
+        cartItems = []; cartTotal = 0;
+        document.getElementById('cartCount').textContent = '0';
+        renderCart();
+        toggleCart();
+        showToast('<i class="fas fa-check-circle"></i> Payment successful! Your order is confirmed.');
+      },
+      modal:{ ondismiss: function(){ btn.disabled=false; btn.innerHTML='<i class="fas fa-lock"></i> Pay Securely'; } }
+    });
+    rzp.open();
+  } catch(e){
+    document.getElementById('coErr').textContent = 'Something went wrong. Please try again.';
+    btn.disabled=false; btn.innerHTML='<i class="fas fa-lock"></i> Pay Securely';
+  }
+}
+
+// Init on load
+(function init(){
+  renderNavUser();
+  // Silently verify session is still valid
+  const user = getUser();
+  if(user){
+    fetch('/api/auth/me').then(r => { if(!r.ok){ clearUser(); renderNavUser(); } }).catch(()=>{});
+  }
+})();
 
 // ═══════════════════════════════════════════
 //  SMOOTH IMAGE LOAD FADE-IN

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — GreenApple Appliances</title>
+<link rel="icon" type="image/png" href="assets/images/logo/greenapple-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--primary:#1B5E20;--primary-mid:#2E7D32;--accent:#76C442;--bg:#F8F9FA;--white:#FFFFFF;--text:#1A1A1A;--text-light:#555;--text-muted:#999;--border:#E0E0E0;--shadow:0 4px 20px rgba(0,0,0,.07);--gradient:linear-gradient(135deg,#1B5E20,#2E7D32,#388E3C);--radius:14px;--tr:all 0.3s ease;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);}
+.navbar{background:#fff;padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 18px rgba(0,0,0,.06);position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo img{height:48px;}
+.nav-brand{font-size:20px;font-weight:800;color:var(--primary);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.btn-back{display:flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--border);border-radius:30px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--text);text-decoration:none;transition:var(--tr);}
+.btn-back:hover{border-color:var(--primary);color:var(--primary);}
+.btn-logout{background:none;border:1.5px solid #ffcdd2;color:#c62828;border-radius:30px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);}
+.btn-logout:hover{background:#ffebee;}
+.container{max-width:900px;margin:0 auto;padding:32px 20px;}
+.welcome-card{background:var(--gradient);color:#fff;border-radius:var(--radius);padding:28px 32px;margin-bottom:28px;display:flex;align-items:center;gap:20px;}
+.avatar-lg{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex-shrink:0;}
+.welcome-text h2{font-size:22px;font-weight:700;}
+.welcome-text p{opacity:.8;font-size:14px;margin-top:2px;}
+.welcome-badge{margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:4px 14px;font-size:12px;font-weight:600;}
+.tabs{display:flex;gap:0;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px;}
+.tab-btn{flex:1;padding:14px;font-size:14px;font-weight:600;border:none;background:none;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--text-light);transition:var(--tr);border-bottom:3px solid transparent;}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;}
+.card-hd{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-hd h3{font-size:15px;font-weight:700;}
+.badge-status{padding:3px 12px;border-radius:30px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.badge-created{background:#fff3e0;color:#e65100;}
+.badge-paid{background:#e8f5e9;color:#2e7d32;}
+.badge-shipped{background:#e3f2fd;color:#1565c0;}
+.badge-delivered{background:#e8f5e9;color:#1b5e20;}
+.badge-cancelled{background:#ffebee;color:#c62828;}
+.card-body{padding:16px 20px;}
+.order-meta{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px;}
+.order-meta-item{font-size:12.5px;color:var(--text-light);}
+.order-meta-item strong{display:block;color:var(--text);font-size:13px;}
+.order-items-list{font-size:13px;color:var(--text-light);}
+.order-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.order-total-label{font-size:13px;color:var(--text-light);}
+.order-total-amt{font-size:16px;font-weight:800;color:var(--primary);}
+.profile-form{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:12px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px;}
+.form-input{border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:var(--tr);}
+.form-input:focus{border-color:var(--primary);}
+.form-input:disabled{background:#f8f8f8;color:var(--text-muted);}
+.btn-save{background:var(--gradient);color:#fff;border:none;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr);}
+.btn-save:hover{opacity:.9;}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-muted);}
+.empty-state i{font-size:48px;opacity:.3;margin-bottom:14px;display:block;}
+.loading{text-align:center;padding:40px;color:var(--text-muted);}
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr;}
+  .welcome-card{flex-direction:column;text-align:center;}
+  .welcome-badge{margin-left:0;}
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <img src="assets/images/logo/greenapple-icon.png" alt="GreenApple">
+    <span class="nav-brand">GREEN APPLE™</span>
+  </a>
+  <div class="nav-right">
+    <a href="/" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Shop</a>
+    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="welcome-card" id="welcomeCard">
+    <div class="avatar-lg" id="userAvatar">?</div>
+    <div class="welcome-text">
+      <h2 id="userName">Loading…</h2>
+      <p id="userEmail"></p>
+    </div>
+    <span class="welcome-badge" id="userBadge">Customer</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('orders')"><i class="fas fa-box"></i> My Orders</button>
+    <button class="tab-btn" onclick="switchTab('profile')"><i class="fas fa-user"></i> Profile</button>
+  </div>
+
+  <!-- Orders -->
+  <div id="tab-orders" class="tab-content active">
+    <div id="ordersList"><div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading orders…</div></div>
+  </div>
+
+  <!-- Profile -->
+  <div id="tab-profile" class="tab-content">
+    <div class="profile-form">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">Account Details</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input class="form-input" id="pfName" type="text">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input class="form-input" id="pfEmail" type="email" disabled>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input class="form-input" id="pfPhone" type="tel">
+        </div>
+        <div class="form-group">
+          <label>Account Type</label>
+          <input class="form-input" id="pfRole" disabled>
+        </div>
+      </div>
+      <button class="btn-save" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUser = null;
+
+async function init(){
+  try{
+    const res = await fetch('/api/auth/me');
+    if(!res.ok){ window.location.href = '/'; return; }
+    currentUser = await res.json();
+    renderUser(currentUser);
+    loadOrders();
+  } catch(e){ window.location.href = '/'; }
+}
+
+function renderUser(u){
+  document.getElementById('userAvatar').textContent = u.name ? u.name[0].toUpperCase() : 'U';
+  document.getElementById('userName').textContent   = u.name;
+  document.getElementById('userEmail').textContent  = u.email;
+  document.getElementById('userBadge').textContent  = u.role === 'admin' ? '⭐ Admin' : 'Customer';
+  document.getElementById('pfName').value  = u.name  || '';
+  document.getElementById('pfEmail').value = u.email || '';
+  document.getElementById('pfPhone').value = u.phone || '';
+  document.getElementById('pfRole').value  = u.role  || 'user';
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', ['orders','profile'][i]===tab));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+
+async function loadOrders(){
+  const list = document.getElementById('ordersList');
+  try{
+    const res = await fetch('/api/orders/mine');
+    const orders = await res.json();
+    if(!orders || orders.length === 0){
+      list.innerHTML = `<div class="empty-state"><i class="fas fa-box-open"></i><p>No orders yet.<br><a href="/" style="color:var(--primary);font-weight:600;">Start shopping →</a></p></div>`;
+      return;
+    }
+    list.innerHTML = orders.map(o => orderCard(o)).join('');
+  } catch(e){
+    list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Could not load orders.</p></div>`;
+  }
+}
+
+function orderCard(o){
+  const date = new Date(o.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const amt  = '₹' + (o.amount/100).toLocaleString('en-IN');
+  let items  = '';
+  try{ items = JSON.parse(o.productInfo).map(i=>i.name).join(', '); } catch(e){ items = o.productInfo || '—'; }
+  const badgeCls = {created:'badge-created',paid:'badge-paid',shipped:'badge-shipped',delivered:'badge-delivered',cancelled:'badge-cancelled'}[o.status] || 'badge-created';
+  return `<div class="card">
+    <div class="card-hd">
+      <h3>Order #${o.id}</h3>
+      <span class="badge-status ${badgeCls}">${o.status}</span>
+    </div>
+    <div class="card-body">
+      <div class="order-meta">
+        <div class="order-meta-item"><strong>${date}</strong>Date</div>
+        <div class="order-meta-item"><strong>${o.razorpayOrderId}</strong>Razorpay ID</div>
+        ${o.razorpayPaymentId ? `<div class="order-meta-item"><strong>${o.razorpayPaymentId}</strong>Payment ID</div>` : ''}
+      </div>
+      <div class="order-items-list">${items}</div>
+      <div class="order-total">
+        <span class="order-total-label">Amount Paid</span>
+        <span class="order-total-amt">${amt}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function saveProfile(){
+  const name  = document.getElementById('pfName').value.trim();
+  const phone = document.getElementById('pfPhone').value.trim();
+  if(!name){ alert('Name cannot be empty'); return; }
+  const stored = JSON.parse(localStorage.getItem('ga_user') || '{}');
+  localStorage.setItem('ga_user', JSON.stringify({...stored, name, phone}));
+  alert('Profile updated locally. Full profile editing will be in the next update.');
+}
+
+async function logout(){
+  await fetch('/api/auth/logout', {method:'POST'}).catch(()=>{});
+  localStorage.removeItem('ga_user');
+  window.location.href = '/';
+}
+
+init();
+</script>
+</body>
+</html>

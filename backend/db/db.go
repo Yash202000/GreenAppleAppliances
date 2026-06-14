@@ -21,6 +21,7 @@ func Init() {
 	if err != nil {
 		log.Fatalf("failed to open db: %v", err)
 	}
+	DB.SetMaxOpenConns(1) // sqlite is single-writer
 
 	if err = DB.Ping(); err != nil {
 		log.Fatalf("failed to ping db: %v", err)
@@ -31,13 +32,33 @@ func Init() {
 
 func migrate() {
 	schema := `
-	CREATE TABLE IF NOT EXISTS serial_numbers (
-		id              INTEGER PRIMARY KEY AUTOINCREMENT,
-		material_code   TEXT NOT NULL,
-		serial_number   TEXT NOT NULL UNIQUE,
-		product_name    TEXT,
-		is_valid        INTEGER NOT NULL DEFAULT 1,
-		created_at      DATETIME DEFAULT CURRENT_TIMESTAMP
+	PRAGMA journal_mode=WAL;
+	PRAGMA foreign_keys=ON;
+
+	CREATE TABLE IF NOT EXISTS users (
+		id            INTEGER PRIMARY KEY AUTOINCREMENT,
+		email         TEXT UNIQUE NOT NULL,
+		password_hash TEXT NOT NULL,
+		name          TEXT NOT NULL,
+		phone         TEXT,
+		role          TEXT NOT NULL DEFAULT 'user',
+		is_active     INTEGER NOT NULL DEFAULT 1,
+		created_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
+		updated_at    DATETIME DEFAULT CURRENT_TIMESTAMP
+	);
+
+	CREATE TABLE IF NOT EXISTS products (
+		id          INTEGER PRIMARY KEY AUTOINCREMENT,
+		name        TEXT NOT NULL,
+		description TEXT,
+		price       INTEGER NOT NULL DEFAULT 0,
+		mrp         INTEGER NOT NULL DEFAULT 0,
+		category    TEXT NOT NULL DEFAULT 'tv',
+		image_url   TEXT,
+		stock       INTEGER NOT NULL DEFAULT 0,
+		is_active   INTEGER NOT NULL DEFAULT 1,
+		created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+		updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP
 	);
 
 	CREATE TABLE IF NOT EXISTS orders (
@@ -52,8 +73,18 @@ func migrate() {
 		customer_email       TEXT,
 		customer_phone       TEXT,
 		product_info         TEXT,
+		user_id              INTEGER REFERENCES users(id),
 		created_at           DATETIME DEFAULT CURRENT_TIMESTAMP,
 		updated_at           DATETIME DEFAULT CURRENT_TIMESTAMP
+	);
+
+	CREATE TABLE IF NOT EXISTS serial_numbers (
+		id              INTEGER PRIMARY KEY AUTOINCREMENT,
+		material_code   TEXT NOT NULL,
+		serial_number   TEXT NOT NULL UNIQUE,
+		product_name    TEXT,
+		is_valid        INTEGER NOT NULL DEFAULT 1,
+		created_at      DATETIME DEFAULT CURRENT_TIMESTAMP
 	);
 
 	CREATE TABLE IF NOT EXISTS bfl_validation_log (
