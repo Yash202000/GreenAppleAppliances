@@ -161,7 +161,7 @@ func Me(w http.ResponseWriter, r *http.Request) {
 
 	var u models.User
 	err := db.DB.QueryRow(
-		`SELECT id, email, name, phone, role, is_active, password_changed, created_at FROM users WHERE id = ?`,
+		`SELECT id, email, name, COALESCE(phone,''), role, is_active, password_changed, created_at FROM users WHERE id = ?`,
 		claims.UserID,
 	).Scan(&u.ID, &u.Email, &u.Name, &u.Phone, &u.Role, &u.IsActive, &u.PasswordChanged, &u.CreatedAt)
 	if err != nil {
