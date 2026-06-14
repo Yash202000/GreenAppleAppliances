@@ -18,9 +18,6 @@ fi
 echo "Domain : $DOMAIN"
 echo "Email  : $EMAIL"
 
-# Replace placeholder in nginx.conf with real domain
-sed -i "s/YOUR_DOMAIN/$DOMAIN/g" nginx.conf
-
 CERT_PATH="./certbot-conf/live/$DOMAIN"
 
 # Download recommended TLS params from certbot if not present
@@ -31,6 +28,9 @@ if [ ! -f "./certbot-conf/options-ssl-nginx.conf" ]; then
     -o ./certbot-conf/options-ssl-nginx.conf
   openssl dhparam -out ./certbot-conf/ssl-dhparams.pem 2048
 fi
+
+# Remove any previous failed/dummy cert so certbot can run cleanly
+rm -rf "./certbot-conf/live/$DOMAIN" "./certbot-conf/renewal/$DOMAIN.conf"
 
 # Create dummy certs so nginx can start after cert is obtained
 mkdir -p "$CERT_PATH"
@@ -54,8 +54,8 @@ docker run --rm \
   --no-eff-email \
   -d "$DOMAIN"
 
-echo "Certificate obtained! Starting nginx..."
-$DC up -d web
+echo "Certificate obtained! Starting services..."
+$DC up -d
 
 echo "Reloading nginx with real certificate..."
 $DC exec web nginx -s reload

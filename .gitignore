@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# SSL / certbot (generated on server, never commit)
+certbot-conf/
+certbot-www/
+
+# SQLite database
+data/
+
+# Go build artifacts
+backend/server
+backend/tmp/
+
+# OS
+.DS_Store
+Thumbs.db
