@@ -92,17 +92,18 @@ func Login(w http.ResponseWriter, r *http.Request) {
 	req.Email = strings.ToLower(strings.TrimSpace(req.Email))
 
 	var (
-		id           int64
-		passwordHash string
-		name         string
-		phone        string
-		role         string
-		isActive     bool
+		id              int64
+		passwordHash    string
+		name            string
+		phone           string
+		role            string
+		isActive        bool
+		passwordChanged bool
 	)
 	err := db.DB.QueryRow(
-		`SELECT id, password_hash, name, phone, role, is_active FROM users WHERE email = ?`,
+		`SELECT id, password_hash, name, phone, role, is_active, password_changed FROM users WHERE email = ?`,
 		req.Email,
-	).Scan(&id, &passwordHash, &name, &phone, &role, &isActive)
+	).Scan(&id, &passwordHash, &name, &phone, &role, &isActive, &passwordChanged)
 	if err == sql.ErrNoRows {
 		w.WriteHeader(http.StatusUnauthorized)
 		json.NewEncoder(w).Encode(map[string]string{"error": "invalid email or password"})
@@ -130,7 +131,7 @@ func Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	user := &models.User{ID: id, Email: req.Email, Name: name, Phone: phone, Role: models.Role(role), IsActive: isActive}
+	user := &models.User{ID: id, Email: req.Email, Name: name, Phone: phone, Role: models.Role(role), IsActive: isActive, PasswordChanged: passwordChanged}
 	setAuthCookie(w, token)
 	json.NewEncoder(w).Encode(authResponse{Token: token, User: user})
 }
@@ -160,9 +161,9 @@ func Me(w http.ResponseWriter, r *http.Request) {
 
 	var u models.User
 	err := db.DB.QueryRow(
-		`SELECT id, email, name, phone, role, is_active, created_at FROM users WHERE id = ?`,
+		`SELECT id, email, name, phone, role, is_active, password_changed, created_at FROM users WHERE id = ?`,
 		claims.UserID,
-	).Scan(&u.ID, &u.Email, &u.Name, &u.Phone, &u.Role, &u.IsActive, &u.CreatedAt)
+	).Scan(&u.ID, &u.Email, &u.Name, &u.Phone, &u.Role, &u.IsActive, &u.PasswordChanged, &u.CreatedAt)
 	if err != nil {
 		w.WriteHeader(http.StatusNotFound)
 		json.NewEncoder(w).Encode(map[string]string{"error": "user not found"})
@@ -196,6 +197,45 @@ func setAuthCookie(w http.ResponseWriter, token string) {
 		Secure:   true,
 		SameSite: http.SameSiteLaxMode,
 	})
+}
+
+func ChangePassword(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	claims := middleware.GetClaims(r)
+	if claims == nil {
+		w.WriteHeader(http.StatusUnauthorized)
+		json.NewEncoder(w).Encode(map[string]string{"error": "unauthorized"})
+		return
+	}
+
+	var body struct {
+		NewPassword string `json:"newPassword"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		badRequest(w, "invalid request body")
+		return
+	}
+	if len(body.NewPassword) < 6 {
+		badRequest(w, "password must be at least 6 characters")
+		return
+	}
+
+	hash, err := bcrypt.GenerateFromPassword([]byte(body.NewPassword), bcrypt.DefaultCost)
+	if err != nil {
+		serverError(w, "failed to hash password")
+		return
+	}
+
+	_, err = db.DB.Exec(
+		`UPDATE users SET password_hash=?, password_changed=1, updated_at=CURRENT_TIMESTAMP WHERE id=?`,
+		string(hash), claims.UserID,
+	)
+	if err != nil {
+		serverError(w, "failed to update password")
+		return
+	}
+
+	json.NewEncoder(w).Encode(map[string]string{"status": "password updated"})
 }
 
 func badRequest(w http.ResponseWriter, msg string) {

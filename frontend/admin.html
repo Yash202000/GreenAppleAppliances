@@ -194,6 +194,29 @@ select.form-input{cursor:pointer;}
   </div>
 </div>
 
+<!-- CHANGE PASSWORD MODAL (first-login, non-dismissable) -->
+<div class="modal-overlay" id="changePwOverlay" style="z-index:2000">
+  <div class="modal-box" style="max-width:380px">
+    <div style="text-align:center;margin-bottom:16px">
+      <img src="assets/images/logo/greenapple-icon.png" alt="GreenApple" style="height:52px">
+    </div>
+    <h3 style="font-size:17px;font-weight:800;color:#1B5E20;margin-bottom:6px;text-align:center">Set Your Password</h3>
+    <p style="font-size:13px;color:#555;text-align:center;margin-bottom:20px">Welcome, Sumeet! For security, please set a new password before accessing the admin panel.</p>
+    <div class="form-group">
+      <label>New Password</label>
+      <input class="form-input" type="password" id="cpNew" placeholder="Minimum 6 characters">
+    </div>
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input class="form-input" type="password" id="cpConfirm" placeholder="Re-enter password">
+    </div>
+    <div id="cpErr" style="color:#c62828;font-size:12.5px;min-height:18px;margin-bottom:8px;"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;padding:12px;" onclick="doChangePassword()">
+      <i class="fas fa-lock"></i> Set Password &amp; Enter Admin
+    </button>
+  </div>
+</div>
+
 <!-- Product Modal -->
 <div class="modal-overlay" id="productModal" onclick="if(event.target===this)closeProductModal()">
   <div class="modal-box">
@@ -239,6 +262,7 @@ async function init(){
     if(user.role !== 'admin'){ window.location.href='/'; return; }
     document.getElementById('sideAdminName').textContent  = user.name;
     document.getElementById('sideAdminEmail').textContent = user.email;
+    if(!user.passwordChanged){ document.getElementById('changePwOverlay').classList.add('open'); return; }
     loadStats();
     loadRecentOrders();
   } catch(e){ window.location.href='/'; }
@@ -441,6 +465,24 @@ async function deleteProduct(id){
     await fetch(`/api/products/${id}`,{method:'DELETE'});
     loadProducts();
   } catch(e){ alert('Failed'); }
+}
+
+async function doChangePassword(){
+  const np = document.getElementById('cpNew').value;
+  const cp = document.getElementById('cpConfirm').value;
+  document.getElementById('cpErr').textContent = '';
+  if(np.length < 6){ document.getElementById('cpErr').textContent = 'Password must be at least 6 characters.'; return; }
+  if(np !== cp){ document.getElementById('cpErr').textContent = 'Passwords do not match.'; return; }
+  try{
+    const res = await fetch('/api/auth/change-password',{
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({newPassword: np})
+    });
+    const data = await res.json();
+    if(!res.ok){ document.getElementById('cpErr').textContent = data.error || 'Failed.'; return; }
+    document.getElementById('changePwOverlay').classList.remove('open');
+    loadStats();
+    loadRecentOrders();
+  } catch(e){ document.getElementById('cpErr').textContent = 'Network error.'; }
 }
 
 async function logout(){

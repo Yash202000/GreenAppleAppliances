@@ -1315,6 +1315,19 @@ footer{background:#081209;padding:60px 5% 28px;}
   </div>
 </div>
 
+<!-- CHANGE PASSWORD MODAL (first-login, non-dismissable) -->
+<div class="modal-overlay" id="changePwOverlay">
+  <div class="modal-box" style="max-width:380px">
+    <div class="modal-logo"><img src="assets/images/logo/green-apple.png" alt="GreenApple"></div>
+    <h3 style="font-size:17px;font-weight:800;color:var(--primary);margin-bottom:6px;text-align:center">Set Your Password</h3>
+    <p style="font-size:13px;color:var(--text-light);text-align:center;margin-bottom:20px">Welcome! Please set a secure password before continuing.</p>
+    <input class="auth-field" type="password" id="cpNew" placeholder="New password (min 6 chars)">
+    <input class="auth-field" type="password" id="cpConfirm" placeholder="Confirm new password">
+    <div id="cpErr" class="auth-err"></div>
+    <button class="auth-submit" onclick="doChangePassword()"><i class="fas fa-lock"></i> Set Password &amp; Continue</button>
+  </div>
+</div>
+
 <!-- AUTH MODAL -->
 <div class="modal-overlay" id="authOverlay" onclick="if(event.target===this)closeAuthModal()">
   <div class="modal-box">
@@ -1945,6 +1958,7 @@ async function doLogin(){
     setUser(data.user);
     renderNavUser();
     closeAuthModal();
+    if(!data.user.passwordChanged){ openChangePwModal(); return; }
     showToast(`<i class="fas fa-check-circle"></i> Welcome back, ${data.user.name.split(' ')[0]}!`);
     if(_checkoutAfterLogin){ _checkoutAfterLogin = false; openCheckoutModal(data.user); }
   } catch(e){ document.getElementById('authErr').textContent = 'Network error. Please try again.'; }
@@ -2064,6 +2078,33 @@ async function proceedToRazorpay(){
     document.getElementById('coErr').textContent = 'Something went wrong. Please try again.';
     btn.disabled=false; btn.innerHTML='<i class="fas fa-lock"></i> Pay Securely';
   }
+}
+
+// ═══════════════════════════════════════════
+//  CHANGE PASSWORD (first-login gate)
+// ═══════════════════════════════════════════
+function openChangePwModal(){ document.getElementById('changePwOverlay').classList.add('open'); }
+
+async function doChangePassword(){
+  const np = document.getElementById('cpNew').value;
+  const cp = document.getElementById('cpConfirm').value;
+  document.getElementById('cpErr').textContent = '';
+  if(np.length < 6){ document.getElementById('cpErr').textContent = 'Password must be at least 6 characters.'; return; }
+  if(np !== cp){ document.getElementById('cpErr').textContent = 'Passwords do not match.'; return; }
+  try{
+    const res = await fetch('/api/auth/change-password',{
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({newPassword: np})
+    });
+    const data = await res.json();
+    if(!res.ok){ document.getElementById('cpErr').textContent = data.error || 'Failed to update password.'; return; }
+    // Update stored user flag
+    const user = getUser();
+    if(user){ setUser({...user, passwordChanged: true}); }
+    document.getElementById('changePwOverlay').classList.remove('open');
+    showToast('<i class="fas fa-check-circle"></i> Password set! Welcome to GreenApple.');
+    const u = getUser();
+    if(u && _checkoutAfterLogin){ _checkoutAfterLogin = false; openCheckoutModal(u); }
+  } catch(e){ document.getElementById('cpErr').textContent = 'Network error. Please try again.'; }
 }
 
 // Init on load

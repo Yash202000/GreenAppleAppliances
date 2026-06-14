@@ -11,10 +11,18 @@ import (
 	"github.com/go-chi/chi/v5"
 	chiMiddleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
+	"golang.org/x/crypto/bcrypt"
 )
 
 func main() {
 	db.Init()
+
+	// Seed default admin (INSERT OR IGNORE — safe to call every startup)
+	hash, err := bcrypt.GenerateFromPassword([]byte("password"), bcrypt.DefaultCost)
+	if err != nil {
+		log.Fatalf("failed to hash seed password: %v", err)
+	}
+	db.Seed(string(hash))
 
 	r := chi.NewRouter()
 	r.Use(chiMiddleware.Logger)
@@ -36,6 +44,7 @@ func main() {
 	r.Post("/api/auth/login", handlers.Login)
 	r.Post("/api/auth/logout", handlers.Logout)
 	r.With(middleware.RequireAuth).Get("/api/auth/me", handlers.Me)
+	r.With(middleware.RequireAuth).Post("/api/auth/change-password", handlers.ChangePassword)
 
 	// Orders — create/verify accept both guest and auth users
 	r.Post("/api/orders/create", handlers.CreateOrder)

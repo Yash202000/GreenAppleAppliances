@@ -36,15 +36,16 @@ func migrate() {
 	PRAGMA foreign_keys=ON;
 
 	CREATE TABLE IF NOT EXISTS users (
-		id            INTEGER PRIMARY KEY AUTOINCREMENT,
-		email         TEXT UNIQUE NOT NULL,
-		password_hash TEXT NOT NULL,
-		name          TEXT NOT NULL,
-		phone         TEXT,
-		role          TEXT NOT NULL DEFAULT 'user',
-		is_active     INTEGER NOT NULL DEFAULT 1,
-		created_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
-		updated_at    DATETIME DEFAULT CURRENT_TIMESTAMP
+		id               INTEGER PRIMARY KEY AUTOINCREMENT,
+		email            TEXT UNIQUE NOT NULL,
+		password_hash    TEXT NOT NULL,
+		name             TEXT NOT NULL,
+		phone            TEXT,
+		role             TEXT NOT NULL DEFAULT 'user',
+		is_active        INTEGER NOT NULL DEFAULT 1,
+		password_changed INTEGER NOT NULL DEFAULT 1,
+		created_at       DATETIME DEFAULT CURRENT_TIMESTAMP,
+		updated_at       DATETIME DEFAULT CURRENT_TIMESTAMP
 	);
 
 	CREATE TABLE IF NOT EXISTS products (
@@ -100,5 +101,21 @@ func migrate() {
 
 	if _, err := DB.Exec(schema); err != nil {
 		log.Fatalf("migration failed: %v", err)
+	}
+
+	// Add column for existing DBs that pre-date this field (ignored if already exists)
+	_, _ = DB.Exec(`ALTER TABLE users ADD COLUMN password_changed INTEGER NOT NULL DEFAULT 1`)
+}
+
+// Seed inserts the default admin account on first run.
+// If the email already exists, it is left untouched (INSERT OR IGNORE).
+func Seed(defaultPasswordHash string) {
+	_, err := DB.Exec(
+		`INSERT OR IGNORE INTO users (email, password_hash, name, role, password_changed)
+		 VALUES ('sumeet@greenappleappliances.com', ?, 'Sumeet', 'admin', 0)`,
+		defaultPasswordHash,
+	)
+	if err != nil {
+		log.Printf("seed warning: %v", err)
 	}
 }

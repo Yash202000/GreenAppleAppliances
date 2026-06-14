@@ -10,13 +10,14 @@ const (
 )
 
 type User struct {
-	ID        int64     `json:"id"`
-	Email     string    `json:"email"`
-	Name      string    `json:"name"`
-	Phone     string    `json:"phone"`
-	Role      Role      `json:"role"`
-	IsActive  bool      `json:"isActive"`
-	CreatedAt time.Time `json:"createdAt"`
+	ID              int64     `json:"id"`
+	Email           string    `json:"email"`
+	Name            string    `json:"name"`
+	Phone           string    `json:"phone"`
+	Role            Role      `json:"role"`
+	IsActive        bool      `json:"isActive"`
+	PasswordChanged bool      `json:"passwordChanged"`
+	CreatedAt       time.Time `json:"createdAt"`
 }
 
 type Product struct {
