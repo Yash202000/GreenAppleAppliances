@@ -130,10 +130,17 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);}
 
 <script>
 let currentUser = null;
+function getToken(){ return localStorage.getItem('ga_token') || ''; }
+function authFetch(url, opts = {}){
+  const token = getToken();
+  const headers = {'Content-Type':'application/json', ...(opts.headers||{})};
+  if(token) headers['Authorization'] = 'Bearer ' + token;
+  return fetch(url, {...opts, headers});
+}
 
 async function init(){
   try{
-    const res = await fetch('/api/auth/me');
+    const res = await authFetch('/api/auth/me');
     if(!res.ok){ window.location.href = '/'; return; }
     currentUser = await res.json();
     renderUser(currentUser);
@@ -161,7 +168,7 @@ function switchTab(tab){
 async function loadOrders(){
   const list = document.getElementById('ordersList');
   try{
-    const res = await fetch('/api/orders/mine');
+    const res = await authFetch('/api/orders/mine');
     const orders = await res.json();
     if(!orders || orders.length === 0){
       list.innerHTML = `<div class="empty-state"><i class="fas fa-box-open"></i><p>No orders yet.<br><a href="/" style="color:var(--primary);font-weight:600;">Start shopping →</a></p></div>`;
@@ -211,6 +218,7 @@ function saveProfile(){
 async function logout(){
   await fetch('/api/auth/logout', {method:'POST'}).catch(()=>{});
   localStorage.removeItem('ga_user');
+  localStorage.removeItem('ga_token');
   window.location.href = '/';
 }
 

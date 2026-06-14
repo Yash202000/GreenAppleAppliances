@@ -1917,7 +1917,14 @@ document.addEventListener('keydown', e => {
 // ═══════════════════════════════════════════
 function getUser(){ try{ return JSON.parse(localStorage.getItem('ga_user')); }catch(e){ return null; } }
 function setUser(u){ localStorage.setItem('ga_user', JSON.stringify(u)); }
-function clearUser(){ localStorage.removeItem('ga_user'); }
+function clearUser(){ localStorage.removeItem('ga_user'); localStorage.removeItem('ga_token'); }
+function getToken(){ return localStorage.getItem('ga_token') || ''; }
+function authFetch(url, opts = {}){
+  const token = getToken();
+  const headers = {'Content-Type':'application/json', ...(opts.headers||{})};
+  if(token) headers['Authorization'] = 'Bearer ' + token;
+  return fetch(url, {...opts, headers});
+}
 
 function renderNavUser(){
   const area = document.getElementById('navUserArea');
@@ -1955,6 +1962,7 @@ async function doLogin(){
     const res = await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
     const data = await res.json();
     if(!res.ok){ document.getElementById('authErr').textContent = data.error || 'Login failed'; return; }
+    localStorage.setItem('ga_token', data.token);
     setUser(data.user);
     renderNavUser();
     closeAuthModal();
@@ -1975,6 +1983,7 @@ async function doSignup(){
     const res = await fetch('/api/auth/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,phone,password:pass})});
     const data = await res.json();
     if(!res.ok){ document.getElementById('authErr').textContent = data.error || 'Signup failed'; return; }
+    localStorage.setItem('ga_token', data.token);
     setUser(data.user);
     renderNavUser();
     closeAuthModal();
@@ -2032,9 +2041,8 @@ async function proceedToRazorpay(){
     const amountPaise = cartTotal * 100;
     const productInfo = JSON.stringify(cartItems.map(i=>({name:i.name,price:i.price})));
 
-    const res = await fetch('/api/orders/create',{
+    const res = await authFetch('/api/orders/create',{
       method:'POST',
-      headers:{'Content-Type':'application/json'},
       body: JSON.stringify({amount:amountPaise, customerName:name, customerEmail:email, customerPhone:phone, productInfo})
     });
     const order = await res.json();
@@ -2055,9 +2063,8 @@ async function proceedToRazorpay(){
       theme:       { color: '#2E7D32' },
       handler: async function(response){
         try{
-          await fetch('/api/orders/verify',{
+          await authFetch('/api/orders/verify',{
             method:'POST',
-            headers:{'Content-Type':'application/json'},
             body: JSON.stringify({
               razorpayOrderId:   response.razorpay_order_id,
               razorpayPaymentId: response.razorpay_payment_id,
@@ -2092,8 +2099,8 @@ async function doChangePassword(){
   if(np.length < 6){ document.getElementById('cpErr').textContent = 'Password must be at least 6 characters.'; return; }
   if(np !== cp){ document.getElementById('cpErr').textContent = 'Passwords do not match.'; return; }
   try{
-    const res = await fetch('/api/auth/change-password',{
-      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({newPassword: np})
+    const res = await authFetch('/api/auth/change-password',{
+      method:'POST', body: JSON.stringify({newPassword: np})
     });
     const data = await res.json();
     if(!res.ok){ document.getElementById('cpErr').textContent = data.error || 'Failed to update password.'; return; }
@@ -2113,7 +2120,7 @@ async function doChangePassword(){
   // Silently verify session is still valid
   const user = getUser();
   if(user){
-    fetch('/api/auth/me').then(r => { if(!r.ok){ clearUser(); renderNavUser(); } }).catch(()=>{});
+    authFetch('/api/auth/me').then(r => { if(!r.ok){ clearUser(); renderNavUser(); } }).catch(()=>{});
   }
 })();
 
