@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"log"
 	"os"
+	"path/filepath"
 
 	_ "modernc.org/sqlite"
 )
@@ -14,6 +15,13 @@ func Init() {
 	path := os.Getenv("DB_PATH")
 	if path == "" {
 		path = "/app/data/greenapple.db"
+	}
+
+	// Create the directory if it doesn't exist (needed on fresh clone)
+	if dir := filepath.Dir(path); dir != "." {
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			log.Fatalf("failed to create db directory: %v", err)
+		}
 	}
 
 	var err error

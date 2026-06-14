@@ -1545,9 +1545,7 @@ function removeFromCart(i){
 
 function handleCheckout(){
   if(!cartItems.length){ showToast('<i class="fas fa-info-circle"></i> Your cart is empty!', '#E65100'); return; }
-  const user = getUser();
-  if(!user){ openAuthModal(); return; }
-  openCheckoutModal(user);
+  openCheckoutModal(getUser());
 }
 
 // ═══════════════════════════════════════════
@@ -2013,7 +2011,6 @@ async function doLogin(){
     closeAuthModal();
     if(!data.user.passwordChanged){ openChangePwModal(); return; }
     showToast(`<i class="fas fa-check-circle"></i> Welcome back, ${data.user.name.split(' ')[0]}!`);
-    if(_checkoutAfterLogin){ _checkoutAfterLogin = false; openCheckoutModal(data.user); }
   } catch(e){ document.getElementById('authErr').textContent = 'Network error. Please try again.'; }
 }
 
@@ -2033,13 +2030,10 @@ async function doSignup(){
     renderNavUser();
     closeAuthModal();
     showToast(`<i class="fas fa-check-circle"></i> Welcome, ${data.user.name.split(' ')[0]}! Account created.`);
-    if(_checkoutAfterLogin){ _checkoutAfterLogin = false; openCheckoutModal(data.user); }
   } catch(e){ document.getElementById('authErr').textContent = 'Network error. Please try again.'; }
 }
 
-let _checkoutAfterLogin = false;
 function openAuthModal(){
-  _checkoutAfterLogin = cartItems.length > 0;
   document.getElementById('authOverlay').classList.add('open');
 }
 
@@ -2049,9 +2043,9 @@ function openAuthModal(){
 let _rzpKeyId = '';
 
 function openCheckoutModal(user){
-  document.getElementById('coName').value    = user.name  || '';
-  document.getElementById('coEmail').value   = user.email || '';
-  document.getElementById('coPhone').value   = user.phone || '';
+  document.getElementById('coName').value    = user?.name  || '';
+  document.getElementById('coEmail').value   = user?.email || '';
+  document.getElementById('coPhone').value   = user?.phone || '';
   document.getElementById('coAddress').value = '';
 
   const summary = cartItems.map(i =>
@@ -2154,8 +2148,6 @@ async function doChangePassword(){
     if(user){ setUser({...user, passwordChanged: true}); }
     document.getElementById('changePwOverlay').classList.remove('open');
     showToast('<i class="fas fa-check-circle"></i> Password set! Welcome to GreenApple.');
-    const u = getUser();
-    if(u && _checkoutAfterLogin){ _checkoutAfterLogin = false; openCheckoutModal(u); }
   } catch(e){ document.getElementById('cpErr').textContent = 'Network error. Please try again.'; }
 }
 

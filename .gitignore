@@ -5,7 +5,7 @@
 certbot-conf/
 certbot-www/
 
-# SQLite database
+# SQLite database (directory is auto-created by the backend on startup)
 data/
 
 # Go build artifacts
