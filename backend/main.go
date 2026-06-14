@@ -58,6 +58,14 @@ func main() {
 	// BFL serial validation
 	r.Post("/api/serial/validate", handlers.ValidateSerial)
 
+	// Serve frontend static files (local dev — in Docker, nginx handles this)
+	frontendDir := os.Getenv("FRONTEND_DIR")
+	if frontendDir == "" {
+		frontendDir = "../frontend"
+	}
+	fs := http.FileServer(http.Dir(frontendDir))
+	r.Handle("/*", fs)
+
 	// Admin routes — require auth + admin role
 	r.Group(func(r chi.Router) {
 		r.Use(middleware.RequireAuth)
