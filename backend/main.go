@@ -11,10 +11,14 @@ import (
 	"github.com/go-chi/chi/v5"
 	chiMiddleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
+	"github.com/joho/godotenv"
 	"golang.org/x/crypto/bcrypt"
 )
 
 func main() {
+	// Load .env if present (local dev). In Docker, vars come from compose.
+	_ = godotenv.Load()
+
 	db.Init()
 
 	// Seed default admin (INSERT OR IGNORE — safe to call every startup)
